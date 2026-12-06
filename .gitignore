@@ -1,0 +1,21 @@
+# Dataset dan hasil besar
+nih14_data/
+images/
+images_resized/
+checkpoints/**/*.pth
+checkpoints/**/*.npy
+*.pth
+*.pt
+*.npy
+*.pkl
+*.tar
+*.tar.gz
+fitur_model.part_*
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Rahasia
+.env
