@@ -5,7 +5,7 @@ Dataset: NIH ChestX-ray14 (split resmi `train_val_list.txt` / `test_list.txt`, v
 ## Instalasi
 
 ```
-pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
+pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu129
 pip install -r requirements.txt
 ```
 
@@ -25,6 +25,8 @@ Semua skrip memakai path `/workspace/...` dan dijalankan dari folder yang sama.
 Alat bantu: `cek_bohb.sh` (progres BOHB), `preflight_bohb.py` (estimasi waktu/biaya), `buat_excel.py`, `run_bohb.sh` (versi awal skrip BOHB).
 
 ## Menjalankan ulang 4 eksperimen sekaligus
+
+> Catatan: skripsi membahas E1, E2, dan E3. E4 adalah percobaan tambahan dan tidak dibahas di skripsi.
 
 | Kode | Eksperimen |
 |---|---|

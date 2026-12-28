@@ -1,8 +1,8 @@
 # Python 3.10 - 3.12
-# PyTorch + CUDA 12.1, install dulu dengan:
-#   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
-torch==2.4.1
-torchvision==0.19.1
+# PyTorch + CUDA 12.9, install dulu dengan:
+#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu129
+torch==2.8.0
+torchvision==0.23.0
 
 # ViT-B/16 (google/vit-base-patch16-224-in21k)
 transformers==4.40.2
