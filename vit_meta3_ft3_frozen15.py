@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+# Jalankan: python3 vit_meta3_ft3_frozen15.py
+# # ViT + Metadata 3 dimensi — Fine-tune 3 epoch, lalu Frozen 15 epoch
+# 
+# Metadata 3 dim (umur, gender, posisi X-ray). Training dua fase dalam satu notebook:
+# 
+# | Fase | Epoch | ViT backbone | Yang dilatih |
+# |---|---|---|---|
+# | 1 | 3 | **fine-tune penuh** | ViT + MetaNet + head |
+# | 2 | 15 | **dibekukan** (bobot terbaik fase 1, mode eval) | MetaNet + head |
+# 
+# Fase 2 dimulai dari checkpoint terbaik fase 1 (berdasarkan val AUC). Model akhir = checkpoint dengan val AUC
+# tertinggi dari kedua fase, lalu dievaluasi **sekali** di test set.
+# 
+# Data, split, metadata, MetaNet, head, optimizer (SGD lr 3e-2, momentum 0.9, warmup + cosine per fase), batch 16,
+# Youden, dan format CSV **sama** dengan `vit_meta3_15ep.ipynb`.
+# Output: `/workspace/checkpoints/vit_meta3_ft3_frozen15/` + subfolder `features/` (numpy untuk BOHB).
+# Kalau terputus, jalankan ulang file ini: training lanjut otomatis dari fase & epoch terakhir.
+
+# ==============================================================================
+# 1. IMPORT, KONFIGURASI, SEED
+# ==============================================================================
 import os, random, warnings, json, time, math, copy
 import numpy as np
 import pandas as pd
@@ -19,32 +40,39 @@ from transformers import ViTModel
 
 warnings.filterwarnings("ignore")
 
+# ---------------- Lokasi data & output ----------------
 BASE_DIR       = "/workspace/nih14_data"
 RESIZED_DIR    = os.path.join(BASE_DIR, "images_resized")
 CSV_PATH       = os.path.join(BASE_DIR, "Data_Entry_2017_v2020.csv")
 TRAIN_VAL_LIST = os.path.join(BASE_DIR, "train_val_list.txt")
 TEST_LIST      = os.path.join(BASE_DIR, "test_list.txt")
 PKL_HISTORY    = os.path.join(BASE_DIR, "data_with_history.pkl")
-RESUME         = True
+RESUME         = True        # lanjutkan dari checkpoint terakhir kalau ada
 
-META_MODE      = "meta3"
+# ---------------- Metadata ----------------
+META_MODE      = "meta3"     # umur, gender, posisi X-ray
 META_DIM       = 3
 META_OUT       = 768
 
+# ---------------- Konstanta ----------------
 TARGET_SIZE  = (224, 224)
 N_CLASSES    = 14
 VIT_DIM      = 768
 
+# ---------------- Hyperparameter ----------------
 BATCH_SIZE   = 16
 LR_INIT      = 3e-2
 MOMENTUM     = 0.9
 WEIGHT_DECAY = 0.0
 DROPOUT      = 0.1
-EPOCHS_FT     = 3
-EPOCHS_FROZEN = 15
+EPOCHS_FT     = 3         # fase 1: full fine-tune
+EPOCHS_FROZEN = 15         # fase 2: backbone dibekukan
 N_EPOCHS      = EPOCHS_FT + EPOCHS_FROZEN
-LABEL          = f"ViT_{META_MODE}_ft{EPOCHS_FT}_frozen{EPOCHS_FROZEN}"
-SAVE_DIR       = f"/workspace/checkpoints/vit_{META_MODE}_ft{EPOCHS_FT}_frozen{EPOCHS_FROZEN}"
+# Augmentasi data train (eksperimen 4): AUGMENT=1 python3 <file ini>. Default mati (sesuai paper).
+AUGMENT        = os.environ.get("AUGMENT", "0") == "1"
+_SUF           = "_aug" if AUGMENT else ""
+LABEL          = f"ViT_{META_MODE}_ft{EPOCHS_FT}_frozen{EPOCHS_FROZEN}{_SUF}"
+SAVE_DIR       = f"/workspace/checkpoints/vit_{META_MODE}_ft{EPOCHS_FT}_frozen{EPOCHS_FROZEN}{_SUF}"
 WARMUP_STEPS = 500
 MAX_GRAD     = 1.0
 NUM_WORKERS  = 4
@@ -59,6 +87,7 @@ CLASS_NAMES = [
 ]
 assert len(CLASS_NAMES) == N_CLASSES
 
+# Pembanding: Table 5 paper, kolom "ViT" (gambar saja). Paper tidak punya varian ViT + metadata.
 PAPER_AUC_MEAN  = 0.814
 PAPER_PER_CLASS = {
     "Infiltration": 0.705, "Effusion": 0.856, "Atelectasis": 0.798, "Nodule": 0.748,
@@ -66,14 +95,15 @@ PAPER_PER_CLASS = {
     "Cardiomegaly": 0.881, "Emphysema": 0.875, "Edema": 0.897, "Fibrosis": 0.789,
     "Pneumonia": 0.758, "Hernia": 0.894,
 }
-PAPER_SUMMARY = {}
+PAPER_SUMMARY = {}     # paper tidak melaporkan accuracy/sens/spec untuk baseline
 
+# Table 1 paper, kolom "past medical history partitioning" (jumlah label per penyakit)
 PAPER_TABLE1_HIST = {
     "Infiltration": 18339, "Effusion": 12606, "Atelectasis": 10675, "Nodule": 5461,
     "Mass": 4999, "Pneumothorax": 5109, "Consolidation": 4423, "Pleural_Thickening": 3013,
     "Cardiomegaly": 2442, "Emphysema": 2369, "Edema": 2253, "Fibrosis": 1424,
     "Pneumonia": 1336, "Hernia": 181,
-}
+}   # total 74,630
 
 def set_seed(s=42):
     random.seed(s)
@@ -88,33 +118,39 @@ def set_seed(s=42):
 set_seed(SEED)
 os.makedirs(SAVE_DIR, exist_ok=True)
 
-print(f"Eksperimen : {LABEL}")
-print(f"Device     : {DEVICE} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
-print(f"torch {torch.__version__} | transformers {transformers.__version__}")
-print(f"Epoch      : fase 1 fine-tune {EPOCHS_FT} + fase 2 frozen {EPOCHS_FROZEN} = {N_EPOCHS} | batch {BATCH_SIZE} | output -> {SAVE_DIR}")
-print(f"Model      : ViT-B/16 (token CLS) + MetaNet({META_DIM}->768), fusion 2x768 -> classifier")
-print(f"Metadata   : {META_MODE} ({META_DIM} dim)")
+print(f"✅ Eksperimen : {LABEL}")
+print(f"✅ Device     : {DEVICE} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
+print(f"✅ torch {torch.__version__} | transformers {transformers.__version__}")
+print(f"✅ Epoch      : fase 1 fine-tune {EPOCHS_FT} + fase 2 frozen {EPOCHS_FROZEN} = {N_EPOCHS} | batch {BATCH_SIZE} | output -> {SAVE_DIR}")
+print(f"✅ Model      : ViT-B/16 (token CLS) + MetaNet({META_DIM}->768), fusion 2x768 -> classifier")
+print(f"✅ Metadata   : {META_MODE} ({META_DIM} dim)")
+print(f"✅ Augmentasi : {'YA (train saja)' if AUGMENT else 'tidak'}")
 
+# ==============================================================================
+# 2. CSV, LABEL, SPLIT RESMI
+# ==============================================================================
 n_resized = len(list(Path(RESIZED_DIR).glob("*.jpg")))
-print(f"images_resized: {n_resized:,}")
+print(f"✅ images_resized: {n_resized:,}")
 if n_resized == 0:
-    raise RuntimeError("images_resized kosong")
+    raise RuntimeError("❌ images_resized kosong!")
 
 df = pd.read_csv(CSV_PATH)
 df.columns = df.columns.str.strip()
-print(f"CSV: {len(df):,} baris")
+print(f"✅ CSV: {len(df):,} baris")
 
 if not os.path.exists(PKL_HISTORY):
-    raise RuntimeError(f"{PKL_HISTORY} tidak ditemukan")
+    raise RuntimeError(f"❌ {PKL_HISTORY} tidak ditemukan")
+# Dataset disamakan dengan paper & baseline (partisi past medical history, Table 1).
+# history_vec dipakai sebagai input hanya kalau META_MODE = "meta18".
 df_hist = pd.read_pickle(PKL_HISTORY)[["Image Index", "history_vec"]]
 n_before = len(df)
-df = df.merge(df_hist, on="Image Index", how="inner")
+df = df.merge(df_hist, on="Image Index", how="inner")   # gambar riwayat ikut terbuang (sama dengan baseline)
 df["history_vec"] = df["history_vec"].apply(lambda x: [float(v) for v in x])
-assert all(len(v) == 15 for v in df["history_vec"]), "history_vec harus 15-dim"
+assert all(len(v) == 15 for v in df["history_vec"]), "❌ history_vec harus 15-dim"
 bad_15 = sum(1 for v in df["history_vec"] if (v[14] == 1.0) != (sum(v[:14]) == 0))
 if bad_15:
-    print(f"{bad_15:,} history_vec tidak sesuai aturan dimensi ke-15 (sehat) paper")
-print(f"Partisi past medical history: {len(df):,} gambar (dibuang {n_before-len(df):,})")
+    print(f"⚠️  {bad_15:,} history_vec tidak sesuai aturan dimensi ke-15 (sehat) paper")
+print(f"✅ Partisi past medical history: {len(df):,} gambar (dibuang {n_before-len(df):,})")
 
 def make_label_vector(s):
     vec = np.zeros(N_CLASSES, dtype=np.float32)
@@ -128,14 +164,15 @@ def make_label_vector(s):
 
 df["labels"]     = df["Finding Labels"].apply(make_label_vector)
 
+# --- 3 metadata pasien (hal. 2545 paper) ---
 age               = pd.to_numeric(df["Patient Age"], errors="coerce").fillna(49)
-df["age_norm"]    = ((age - 1) / 96).clip(0, 1).astype(np.float32)
+df["age_norm"]    = ((age - 1) / 96).clip(0, 1).astype(np.float32)          # [1,97] -> [0,1]
 df["gender_norm"] = df["Patient Sex"].map({"M": 0.0, "F": 1.0}).fillna(0.0).astype(np.float32)
 df["pos_norm"]    = df["View Position"].map({"PA": 0.0, "AP": 1.0}).fillna(0.0).astype(np.float32)
 df["img_path"]   = df["Image Index"].apply(lambda x: os.path.join(RESIZED_DIR, Path(x).stem + ".jpg"))
 df["patient_id"] = df["Image Index"].apply(lambda x: str(x)[:8])
 df = df[df["img_path"].apply(os.path.exists)].reset_index(drop=True)
-print(f"Data valid: {len(df):,}")
+print(f"✅ Data valid: {len(df):,}")
 
 _counts = np.vstack(df["labels"].values).sum(0).astype(int)
 print(f"   {'Penyakit':<20}{'Data ini':>10}{'Paper':>10}")
@@ -145,7 +182,7 @@ print(f"   {'Total':<20}{_counts.sum():>10,}{sum(PAPER_TABLE1_HIST.values()):>10
 
 for p in [TRAIN_VAL_LIST, TEST_LIST]:
     if not os.path.exists(p):
-        raise RuntimeError(f"{p} tidak ditemukan")
+        raise RuntimeError(f"❌ {p} tidak ditemukan — unduh dari rilis resmi NIH ChestX-ray14")
 
 def read_list(path):
     with open(path) as f:
@@ -159,15 +196,27 @@ train_pts, val_pts = train_test_split(tv_pts, test_size=0.10, random_state=SEED)
 train_df = trainval_df[trainval_df["patient_id"].isin(train_pts)].reset_index(drop=True)
 val_df   = trainval_df[trainval_df["patient_id"].isin(val_pts)].reset_index(drop=True)
 
-assert not set(train_df.patient_id) & set(test_df.patient_id), "pasien bocor train-test"
-assert not set(val_df.patient_id) & set(test_df.patient_id), "pasien bocor val-test"
-print(f"Split resmi: Train {len(train_df):,} | Val {len(val_df):,} | Test {len(test_df):,}")
+assert not set(train_df.patient_id) & set(test_df.patient_id), "❌ pasien bocor train-test"
+assert not set(val_df.patient_id) & set(test_df.patient_id), "❌ pasien bocor val-test"
+print(f"✅ Split resmi: Train {len(train_df):,} | Val {len(val_df):,} | Test {len(test_df):,}")
 
+# ==============================================================================
+# 3. TRANSFORM, DATASET, DATALOADER
+# ==============================================================================
 TF = T.Compose([
     T.Resize(TARGET_SIZE),
     T.ToTensor(),
     T.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]),
 ])
+# Augmentasi ringan khusus data train. Tanpa flip horizontal: posisi jantung di kiri harus tetap.
+# Val, test, dan ekstraksi fitur selalu memakai TF (tanpa augmentasi).
+TF_TRAIN = T.Compose([
+    T.RandomResizedCrop(TARGET_SIZE, scale=(0.85, 1.0), ratio=(0.95, 1.05)),
+    T.RandomRotation(7),
+    T.ColorJitter(brightness=0.1, contrast=0.1),
+    T.ToTensor(),
+    T.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]),
+]) if AUGMENT else TF
 
 class NIHDataset(Dataset):
     def __init__(self, dataframe, transform):
@@ -181,25 +230,28 @@ class NIHDataset(Dataset):
         row = self.df.iloc[idx]
         img = self.transform(Image.open(row["img_path"]).convert("RGB"))
         labels = torch.tensor(row["labels"], dtype=torch.float32)
-        meta = [row["age_norm"], row["gender_norm"], row["pos_norm"]]
+        meta = [row["age_norm"], row["gender_norm"], row["pos_norm"]]      # 3 dim
         if META_MODE == "meta18":
-            meta = meta + row["history_vec"]
+            meta = meta + row["history_vec"]                               # + 15 dim = 18
         meta = torch.tensor(meta, dtype=torch.float32)
         return img, meta, labels
 
-train_gen = torch.Generator(); train_gen.manual_seed(SEED)
+train_gen = torch.Generator(); train_gen.manual_seed(SEED)   # di-reseed tiap epoch (aman untuk resume)
 _loader_kw = dict(num_workers=NUM_WORKERS, pin_memory=torch.cuda.is_available(),
                   persistent_workers=NUM_WORKERS > 0)
-train_loader = DataLoader(NIHDataset(train_df, TF), batch_size=BATCH_SIZE, shuffle=True,
+train_loader = DataLoader(NIHDataset(train_df, TF_TRAIN), batch_size=BATCH_SIZE, shuffle=True,
                           generator=train_gen, drop_last=True, **_loader_kw)
 val_loader   = DataLoader(NIHDataset(val_df, TF), batch_size=BATCH_SIZE * 2, shuffle=False, **_loader_kw)
 test_loader  = DataLoader(NIHDataset(test_df, TF), batch_size=BATCH_SIZE * 2, shuffle=False, **_loader_kw)
-print(f"DataLoader: train={len(train_loader)} | val={len(val_loader)} | test={len(test_loader)} batches")
+print(f"✅ DataLoader: train={len(train_loader)} | val={len(val_loader)} | test={len(test_loader)} batches")
 _m = train_loader.dataset[0][1]
-print(f"Contoh metadata ({META_MODE}, {len(_m)} dim): {[round(float(v), 3) for v in _m]}")
+print(f"✅ Contoh metadata ({META_MODE}, {len(_m)} dim): {[round(float(v), 3) for v in _m]}")
 assert len(_m) == META_DIM
 
-class MetaNet(nn.Module):
+# ==============================================================================
+# 4. MODEL: ViT (token CLS) + MetaNet + fusion + classifier
+# ==============================================================================
+class MetaNet(nn.Module):                                   # sama dengan model lengkap (Figure 4)
     def __init__(self, in_dim=META_DIM, out_dim=META_OUT):
         super().__init__()
         self.net = nn.Sequential(
@@ -220,7 +272,7 @@ class MetaNet(nn.Module):
                 nn.init.zeros_(m.bias)
 
     def forward(self, x):
-        return self.net(x)
+        return self.net(x)                                   # (B, 768)
 
 
 class ViTMeta(nn.Module):
@@ -234,25 +286,25 @@ class ViTMeta(nn.Module):
         )
         self.backbone_frozen = False
         self.meta_net = MetaNet()
-        self.head = nn.Linear(2 * VIT_DIM, N_CLASSES)
+        self.head = nn.Linear(2 * VIT_DIM, N_CLASSES)        # [CLS gambar ; fitur metadata] = 1536
         nn.init.xavier_uniform_(self.head.weight)
         nn.init.zeros_(self.head.bias)
 
     def train(self, mode=True):
         super().train(mode)
         if self.backbone_frozen:
-            self.vit.eval()
+            self.vit.eval()                                  # backbone beku selalu eval: dropout mati, fitur tetap
         return self
 
     def forward(self, images, metadata):
         if self.backbone_frozen:
             with torch.no_grad():
-                cls = self.vit(pixel_values=images, return_dict=True).last_hidden_state[:, 0]
+                cls = self.vit(pixel_values=images, return_dict=True).last_hidden_state[:, 0]   # (B, 768)
         else:
-            cls = self.vit(pixel_values=images, return_dict=True).last_hidden_state[:, 0]
-        f_meta = self.meta_net(metadata)
-        g = torch.stack([cls, f_meta], dim=1)
-        return self.head(g.flatten(start_dim=1))
+            cls = self.vit(pixel_values=images, return_dict=True).last_hidden_state[:, 0]   # (B, 768)
+        f_meta = self.meta_net(metadata)                                              # (B, 768)
+        g = torch.stack([cls, f_meta], dim=1)                # (B, 2, 768) — fusion seperti Eq.10
+        return self.head(g.flatten(start_dim=1))             # (B, 14)
 
 
 def forward_batch(model, batch):
@@ -265,6 +317,7 @@ model = ViTMeta().to(DEVICE)
 
 
 def set_backbone_frozen(model, frozen):
+    """frozen=True: ViT tidak dilatih (requires_grad False, eval, no_grad). frozen=False: fine-tune penuh."""
     for p in model.vit.parameters():
         p.requires_grad = not frozen
     model.backbone_frozen = frozen
@@ -291,22 +344,27 @@ def print_param_table(model, title):
     return t, tr
 
 
-print("Model siap")
+print("✅ Model siap")
 set_backbone_frozen(model, True)
 N_PARAMS_TOTAL, N_PARAMS_TRAIN_P2 = print_param_table(model, "FASE 2 (ViT dibekukan)")
 set_backbone_frozen(model, False)
 _, N_PARAMS_TRAIN_P1 = print_param_table(model, "FASE 1 (fine-tune penuh)")
 assert N_PARAMS_TRAIN_P1 == N_PARAMS_TOTAL
 
+# ==============================================================================
+# 5. CEK CEPAT: bentuk tensor, memori GPU, perkiraan waktu
+#    (bobot model dikembalikan seperti semula setelah cek ini)
+# ==============================================================================
 _init_state = copy.deepcopy(model.state_dict())
 _b = next(iter(train_loader))
 
 model.eval()
 with torch.no_grad(), torch.autocast(device_type=DEVICE.type, enabled=USE_AMP):
-    print(f"   token ViT  : {tuple(model.vit(pixel_values=_b[0][:2].to(DEVICE)).last_hidden_state.shape)}")
-    print(f"   metadata   : {tuple(_b[1][:2].shape)}")
+    print(f"   token ViT  : {tuple(model.vit(pixel_values=_b[0][:2].to(DEVICE)).last_hidden_state.shape)}"
+          f"  (harus (2, 197, 768))")
+    print(f"   metadata   : {tuple(_b[1][:2].shape)}  (harus (2, {META_DIM}))")
     _logits, _ = forward_batch(model, [t[:2] for t in _b])
-    print(f"   logits     : {tuple(_logits.shape)}")
+    print(f"   logits     : {tuple(_logits.shape)}  (harus (2, 14))")
 
 _crit = nn.BCEWithLogitsLoss()
 N_BENCH = 10
@@ -332,26 +390,30 @@ def bench(frozen):
 sec_ft, mem_ft = bench(frozen=False)
 sec_fz, mem_fz = bench(frozen=True)
 set_backbone_frozen(model, False)
-ep_ft = sec_ft * len(train_loader) * 1.15
+ep_ft = sec_ft * len(train_loader) * 1.15                  # +~15% untuk validasi
 ep_fz = sec_fz * len(train_loader) * 1.15
 print(f"   fase 1 (fine-tune): {sec_ft:.3f} s/step | ~{ep_ft/60:.0f} menit/epoch | GPU {mem_ft:.1f} GB")
 print(f"   fase 2 (frozen)   : {sec_fz:.3f} s/step | ~{ep_fz/60:.0f} menit/epoch | GPU {mem_fz:.1f} GB")
-print(f"   perkiraan total   : ~{(ep_ft*EPOCHS_FT + ep_fz*EPOCHS_FROZEN)/3600:.1f} jam")
+print(f"   perkiraan total   : ~{(ep_ft*EPOCHS_FT + ep_fz*EPOCHS_FROZEN)/3600:.1f} jam "
+      f"(vs ~{ep_ft*N_EPOCHS/3600:.1f} jam kalau {N_EPOCHS} epoch fine-tune penuh)")
 
 model.load_state_dict(_init_state)
 del _init_state, _b, _logits
 model.zero_grad(set_to_none=True)
 if torch.cuda.is_available(): torch.cuda.empty_cache()
 set_seed(SEED)
-print("Cek selesai, bobot model dikembalikan")
+print("✅ Cek selesai, bobot model dikembalikan")
 
+# ==============================================================================
+# 6. EVALUASI, YOUDEN, TRAINING LOOP (checkpoint, resume, CSV per epoch)
+# ==============================================================================
 def find_youden_thresholds(preds_np, acts_np):
     thresholds = np.full(N_CLASSES, 0.5)
     for c in range(N_CLASSES):
         try:
             fpr, tpr, thresh = roc_curve(acts_np[:, c], preds_np[:, c])
             j = tpr - fpr
-            j[~np.isfinite(thresh)] = -np.inf
+            j[~np.isfinite(thresh)] = -np.inf               # abaikan threshold inf (prediksi semua negatif)
             thresholds[c] = float(thresh[np.argmax(j)])
         except Exception:
             thresholds[c] = 0.5
@@ -359,6 +421,7 @@ def find_youden_thresholds(preds_np, acts_np):
 
 
 def evaluate(model, loader, split_name, thresholds=None, self_youden=False):
+    # self_youden=True: threshold Youden dihitung dari data yang sama (dipakai untuk pemantauan val per epoch)
     model.eval()
     criterion = nn.BCEWithLogitsLoss()
     loss_sum, preds_list, acts_list = 0.0, [], []
@@ -403,8 +466,8 @@ def evaluate(model, loader, split_name, thresholds=None, self_youden=False):
 
 
 HISTORY_CSV = os.path.join(SAVE_DIR, f"history_{LABEL}.csv")
-BEST_P1     = os.path.join(SAVE_DIR, f"best_phase1_{LABEL}.pth")
-BEST_ALL    = os.path.join(SAVE_DIR, f"best_{LABEL}.pth")
+BEST_P1     = os.path.join(SAVE_DIR, f"best_phase1_{LABEL}.pth")   # titik awal fase 2
+BEST_ALL    = os.path.join(SAVE_DIR, f"best_{LABEL}.pth")          # model akhir (val AUC tertinggi kedua fase)
 
 def _atomic_save(obj, path):
     tmp = path + ".tmp"
@@ -413,6 +476,8 @@ def _atomic_save(obj, path):
 
 
 def save_history_csv(history):
+    # satu baris per epoch (kedua fase): fase, loss, LR, waktu, AUC/accuracy/sensitivity/specificity validasi,
+    # AUC validasi per penyakit. Acc/sens/spec val memakai threshold Youden dari val epoch itu.
     pd.DataFrame(history).to_csv(HISTORY_CSV, index=False)
 
 
@@ -429,7 +494,7 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
     optimizer = torch.optim.SGD(train_params, lr=LR_INIT, momentum=MOMENTUM, weight_decay=WEIGHT_DECAY)
     total_steps = n_epochs * len(train_loader)
 
-    def lr_lambda(step):
+    def lr_lambda(step):                                     # warmup + cosine, diulang per fase
         if step < WARMUP_STEPS:
             return step / max(1, WARMUP_STEPS)
         progress = (step - WARMUP_STEPS) / max(1, total_steps - WARMUP_STEPS)
@@ -443,7 +508,8 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
     if RESUME and os.path.exists(last_path):
         ck = torch.load(last_path, map_location=DEVICE, weights_only=False)
         if ck.get("config") != run_config:
-            raise RuntimeError(f"config checkpoint beda: {ck.get('config')} vs {run_config}")
+            raise RuntimeError(f"❌ Checkpoint dibuat dengan konfigurasi lain:\n   {ck.get('config')}\n"
+                               f"   sekarang: {run_config}\n   Hapus {last_path} atau ganti SAVE_DIR.")
         model.load_state_dict(ck["model"])
         optimizer.load_state_dict(ck["optimizer"])
         scheduler.load_state_dict(ck["scheduler"])
@@ -455,14 +521,14 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
         if torch.cuda.is_available() and ck["rng"]["cuda"] is not None:
             torch.cuda.set_rng_state_all([t.cpu() for t in ck["rng"]["cuda"]])
         save_history_csv(history)
-        print(f"Fase {phase}: melanjutkan dari epoch {start_epoch}/{n_epochs}")
+        print(f"🔁 Fase {phase}: melanjutkan dari epoch {start_epoch}/{n_epochs}")
 
     if start_epoch >= n_epochs:
-        print(f"Fase {phase} sudah selesai sebelumnya")
+        print(f"✅ Fase {phase} sudah selesai sebelumnya")
         return history, best_auc, best_info
 
     t_start = time.perf_counter()
-    print(f"\n{'='*70}\n  FASE {phase}: {'ViT DIBEKUKAN' if frozen else 'FULL FINE-TUNE'} - {n_epochs} epoch "
+    print(f"\n{'='*70}\n  🚀 FASE {phase}: {'ViT DIBEKUKAN' if frozen else 'FULL FINE-TUNE'} — {n_epochs} epoch "
           f"[{time.strftime('%H:%M:%S')}]")
     print(f"  dilatih {n_train:,} parameter | SGD lr={LR_INIT} momentum={MOMENTUM} | "
           f"warmup {WARMUP_STEPS} + cosine | batch={BATCH_SIZE} | {total_steps:,} step")
@@ -473,7 +539,7 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
 
     for epoch in range(start_epoch, n_epochs):
         t0 = time.perf_counter()
-        train_gen.manual_seed(SEED + 100 * (phase - 1) + epoch)
+        train_gen.manual_seed(SEED + 100 * (phase - 1) + epoch)   # urutan shuffle sama walau di-resume
         model.train()
         tr_loss, n_batch = 0.0, 0
         for step, batch in enumerate(train_loader):
@@ -511,7 +577,7 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
             best_auc = val_m["macro_auc"]
             best_info = {"phase": phase, "epoch_in_phase": epoch + 1, "epoch_global": g_ep, "val_auc": best_auc}
             _atomic_save({"model_state_dict": model.state_dict(), "best_info": best_info}, BEST_ALL)
-            print(f"  Best -> fase {phase} epoch {epoch+1} (global {g_ep}) AUC={best_auc:.4f}", flush=True)
+            print(f"  💾 Best -> fase {phase} epoch {epoch+1} (global {g_ep}) AUC={best_auc:.4f}", flush=True)
 
         row = {"epoch": g_ep, "phase": phase, "epoch_in_phase": epoch + 1,
                "backbone": "frozen" if frozen else "fine-tune", "params_dilatih": n_train,
@@ -538,32 +604,40 @@ def run_phase(model, phase, n_epochs, frozen, history, best_auc, best_info):
         eta = (time.perf_counter() - t_start) / done * (n_epochs - epoch - 1)
         print(f"       checkpoint & CSV tersimpan | sisa fase {phase} ~{eta/3600:.1f} jam", flush=True)
 
-    print(f"\nFase {phase} selesai - {(time.perf_counter()-t_start)/3600:.2f} jam (sesi ini)")
+    print(f"\n✅ Fase {phase} selesai - {(time.perf_counter()-t_start)/3600:.2f} jam (sesi ini)")
     return history, best_auc, best_info
 
-print("Fungsi training & evaluasi siap")
+print("✅ Fungsi training & evaluasi siap")
 
+# ==============================================================================
+# 7. TRAINING: FASE 1 (fine-tune 3 epoch) -> FASE 2 (frozen 15 epoch)
+# ==============================================================================
 history, best_auc, best_info = [], 0.0, {}
 
+# ---- FASE 1: full fine-tune ----
 history, best_auc, best_info = run_phase(model, phase=1, n_epochs=EPOCHS_FT, frozen=False,
                                          history=history, best_auc=best_auc, best_info=best_info)
 
+# ---- FASE 2 mulai dari bobot TERBAIK fase 1 ----
 ck1 = torch.load(BEST_P1, map_location=DEVICE, weights_only=False)
 model.load_state_dict(ck1["model_state_dict"])
-print(f"\nFase 2 memakai bobot terbaik fase 1: epoch {ck1['epoch']} (val AUC {ck1['val_auc']:.4f})")
+print(f"\n➡️  Fase 2 memakai bobot terbaik fase 1: epoch {ck1['epoch']} (val AUC {ck1['val_auc']:.4f})")
 set_backbone_frozen(model, True)
 print_param_table(model, "FASE 2 (ViT dibekukan)")
-assert not any(p.requires_grad for p in model.vit.parameters()), "ViT belum beku"
+assert not any(p.requires_grad for p in model.vit.parameters()), "❌ ViT belum beku"
 
 history, best_auc, best_info = run_phase(model, phase=2, n_epochs=EPOCHS_FROZEN, frozen=True,
                                          history=history, best_auc=best_auc, best_info=best_info)
 
 hist = history
 best_ep = best_info["epoch_global"]
-print(f"\nModel terbaik: fase {best_info['phase']}, epoch {best_info['epoch_in_phase']} di fase itu "
+print(f"\n🏁 Model terbaik: fase {best_info['phase']}, epoch {best_info['epoch_in_phase']} di fase itu "
       f"(epoch global {best_ep}), val AUC {best_auc:.4f}")
 print(f"   Riwayat per epoch: {HISTORY_CSV}")
 
+# ==============================================================================
+# 8. EVALUASI TEST SET & SIMPAN CSV
+# ==============================================================================
 ckpt = torch.load(BEST_ALL, map_location=DEVICE, weights_only=False)
 model.load_state_dict(ckpt["model_state_dict"])
 print(f"Evaluasi model terbaik: fase {ckpt['best_info']['phase']}, epoch global {ckpt['best_info']['epoch_global']}")
@@ -572,6 +646,17 @@ val_m  = evaluate(model, val_loader, "val")
 youden = find_youden_thresholds(val_m["preds_np"], val_m["acts_np"])
 test_m = evaluate(model, test_loader, "test", thresholds=youden)
 
+# Prediksi val & test disimpan supaya kurva ROC/PR, uji DeLong, bootstrap, dan threshold
+# alternatif bisa dihitung ulang di CPU tanpa melatih ulang model.
+PRED_DIR = os.path.join(SAVE_DIR, "preds")
+os.makedirs(PRED_DIR, exist_ok=True)
+for _split, _m, _d in (("val", val_m, val_df), ("test", test_m, test_df)):
+    np.save(os.path.join(PRED_DIR, f"{_split}_preds_{LABEL}.npy"), _m["preds_np"].astype(np.float32))
+    np.save(os.path.join(PRED_DIR, f"{_split}_labels.npy"), _m["acts_np"].astype(np.float32))
+    _d[["Image Index"]].to_csv(os.path.join(PRED_DIR, f"{_split}_ids.csv"), index=False)
+print(f"✅ Prediksi val & test tersimpan di {PRED_DIR}")
+
+# --- CSV per penyakit ---
 rows = []
 for i, c in enumerate(CLASS_NAMES):
     rows.append({"penyakit": c, "auc": test_m["per_class_auc"][c], "auc_paper": PAPER_PER_CLASS[c],
@@ -588,6 +673,7 @@ per_class_df = pd.DataFrame(rows)
 per_class_csv = os.path.join(SAVE_DIR, f"test_results_{LABEL}.csv")
 per_class_df.to_csv(per_class_csv, index=False)
 
+# --- CSV ringkasan ---
 summary = [
     ("best_epoch", best_ep, None), ("best_phase", best_info["phase"], None),
     ("best_epoch_in_phase", best_info["epoch_in_phase"], None), ("best_val_auc", round(best_auc, 6), None),
@@ -614,14 +700,27 @@ print()
 print(summary_df.to_string(index=False))
 
 result = {
-    "experiment": LABEL,
-    "config": {
-        "meta_mode": META_MODE, "meta_dim": META_DIM,
-        "epochs_ft": EPOCHS_FT, "epochs_frozen": EPOCHS_FROZEN,
-        "batch_size": BATCH_SIZE, "lr": LR_INIT, "momentum": MOMENTUM,
-        "weight_decay": WEIGHT_DECAY, "dropout": DROPOUT,
-        "warmup_steps": WARMUP_STEPS, "max_grad": MAX_GRAD, "seed": SEED,
-    },
+    "experiment": f"ViT + metadata ({META_MODE}) — fine-tune {EPOCHS_FT} epoch lalu frozen {EPOCHS_FROZEN} epoch — {LABEL}",
+    "sesuai_paper": [
+        "ViT-B/16 224, patch 16 non-overlap, 12 layer, 12 head",
+        "dropout 0.1 di encoder ViT (aktif di fase 1; mati di fase 2 karena backbone frozen & eval)",
+        f"metadata {META_MODE} ({META_DIM} dim), encoding hal. 2545, MetaNet Figure 4",
+        "tanpa sliding window, APSM, labeling all image blocks",
+        "split resmi ChestX-ray14 + partisi past medical history",
+        "SGD lr 3e-2, batch 16",
+    ],
+    "asumsi": [
+        f"fase 1: full fine-tune {EPOCHS_FT} epoch; fase 2: ViT dibekukan {EPOCHS_FROZEN} epoch, mulai dari best fase 1",
+        "optimizer & warmup+cosine dibuat ulang di awal fase 2 (MetaNet + head melanjutkan bobot fase 1)",
+        "model akhir = val AUC tertinggi dari kedua fase",
+        "fusion [CLS ; MetaNet] = 2x768 -> classifier 1 Linear 1536->14",
+        "view position PA=0 / AP=1",
+        "BCEWithLogitsLoss",
+        ("augmentasi train: RandomResizedCrop 0.85-1, rotasi 7 derajat, brightness/contrast 0.1"
+         if AUGMENT else "tanpa augmentasi (sesuai paper)"),
+        f"momentum {MOMENTUM}, warmup {WARMUP_STEPS} + cosine, grad clip {MAX_GRAD} (TransFG)",
+        f"val 10% pasien dari train_val, {EPOCHS_FT}+{EPOCHS_FROZEN} epoch, threshold Youden",
+    ],
     "environment": {"gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
                     "torch": torch.__version__, "transformers": transformers.__version__},
     "best_epoch": best_ep, "best_val_auc": best_auc,
@@ -631,9 +730,19 @@ result = {
 with open(os.path.join(SAVE_DIR, f"results_{LABEL}.json"), "w") as f:
     json.dump(result, f, indent=2, default=float)
 
-print(f"\nTersimpan di {SAVE_DIR}")
+print(f"\n✅ Tersimpan di {SAVE_DIR}:")
+print(f"   - history_{LABEL}.csv       (per epoch)")
+print(f"   - test_results_{LABEL}.csv  (per penyakit vs paper)")
+print(f"   - test_summary_{LABEL}.csv  (ringkasan)")
+print(f"   - results_{LABEL}.json, best_{LABEL}.pth, best_phase1_{LABEL}.pth, last_phase1/2_{LABEL}.pth")
 
 
+# ==============================================================================
+# 9. SIMPAN FITUR NUMPY dari ViT TERBAIK FASE 1 (untuk BOHB, tanpa training ulang ViT)
+#    ViT dibekukan & mode eval (tanpa dropout) -> fitur CLS 768-dim tiap gambar.
+#    Disimpan per split: X (N,768) fitur CLS, M (N,18) metadata lengkap
+#    [umur, gender, posisi, riwayat 15-dim], Y (N,14) label, ids (nama gambar).
+# ==============================================================================
 FEAT_DIR = os.path.join(SAVE_DIR, "features")
 os.makedirs(FEAT_DIR, exist_ok=True)
 
@@ -643,13 +752,13 @@ def _meta18(df_):
     return np.concatenate([base, hist], axis=1)
 
 if all(os.path.exists(os.path.join(FEAT_DIR, f"X_{s}.npy")) for s in ("train", "val", "test")):
-    print(f"\nFitur numpy sudah ada di {FEAT_DIR}, dilewati")
+    print(f"\n✅ Fitur numpy sudah ada di {FEAT_DIR}, dilewati")
 else:
     ck1 = torch.load(BEST_P1, map_location=DEVICE, weights_only=False)
     model.load_state_dict(ck1["model_state_dict"])
     set_backbone_frozen(model, True)
     model.eval()
-    print(f"\nEkstraksi fitur dari ViT terbaik fase 1 (epoch {ck1['epoch']}, val AUC {ck1['val_auc']:.4f})")
+    print(f"\n🧊 Ekstraksi fitur dari ViT terbaik fase 1 (epoch {ck1['epoch']}, val AUC {ck1['val_auc']:.4f})")
     for split, d in (("train", train_df), ("val", val_df), ("test", test_df)):
         loader = DataLoader(NIHDataset(d, TF), batch_size=BATCH_SIZE * 4, shuffle=False,
                             num_workers=NUM_WORKERS, pin_memory=torch.cuda.is_available())
@@ -674,4 +783,4 @@ else:
                    "phase1_best_val_auc": float(ck1["val_auc"]), "meta_mode_training": META_MODE,
                    "M_columns": ["age_norm", "gender_norm", "pos_norm"] + [f"hist_{i}" for i in range(15)],
                    "class_names": CLASS_NAMES}, f, indent=2)
-    print(f"Fitur numpy tersimpan di {FEAT_DIR}")
+    print(f"✅ Fitur numpy tersimpan di {FEAT_DIR}")

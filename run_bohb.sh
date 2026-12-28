@@ -1,3 +1,15 @@
+#!/bin/bash
+# ==============================================================================
+# run_bohb.sh — BOHB meta18 + meta3 PARALEL, dengan CADANGAN OTOMATIS tiap 30 menit
+#
+# Jalankan di dalam tmux:
+#   bash /workspace/run_bohb.sh            # 50 iterasi, max budget 27 (default)
+#   bash /workspace/run_bohb.sh 30 27      # 30 iterasi (lebih cepat), max budget 27
+#
+# Cadangan: /workspace/backup_bohb.tar.gz diperbarui tiap 30 menit (CSV, JSON, log, model head).
+#   -> DOWNLOAD file ini secara berkala. Kalau Pod mati, jalankan ulang script ini di Pod baru
+#      setelah mengekstrak backup: BOHB melanjutkan dari evaluasi yang tercatat.
+# ==============================================================================
 cd /workspace
 ITERS=${1:-50}
 MAXB=${2:-27}
@@ -25,4 +37,4 @@ echo "=== BOHB selesai $(date) ==="
 python3 buat_excel.py || true
 tar -czf hasil_bohb_final.tar.gz hasil_lengkap.xlsx perbandingan.csv checkpoints/bohb_mlp_*/ bohb_mlp_*.log 2>/dev/null
 ls -lh hasil_bohb_final.tar.gz backup_bohb.tar.gz
-echo " DOWNLOAD hasil_bohb_final.tar.gz"
+echo "✅ DOWNLOAD hasil_bohb_final.tar.gz SEKARANG, baru stop Pod."

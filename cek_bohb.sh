@@ -1,3 +1,6 @@
+#!/bin/bash
+# cek_bohb.sh — progres BOHB, val AUC terbaik sejauh ini, perkiraan selesai & biaya
+# Jalankan di jendela tmux lain: bash /workspace/cek_bohb.sh 0.5   (angka = tarif $/jam)
 cd /workspace
 RATE=${1:-0.5}
 START=$(cat bohb_start_time.txt 2>/dev/null || echo $(date +%s))

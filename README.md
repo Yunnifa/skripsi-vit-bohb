@@ -9,19 +9,39 @@ pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
-Semua script memakai path `/workspace/...` dan dijalankan dari folder yang sama.
+Semua skrip memakai path `/workspace/...` dan dijalankan dari folder yang sama.
 
 ## Urutan menjalankan
 
 | Tahap | File | Keterangan |
 |---|---|---|
-| 1. Data | `setup_all.sh` | Download, extract, resize 224x224, buat `data_with_history.pkl` |
+| 1. Data | `setup_all.sh` | Unduh, ekstrak, resize 224x224, buat `data_with_history.pkl` |
 | 1b. (opsional) | `siapkan_fitur.sh` | Kalau fitur ViT sudah ada, lewati tahap 2 |
 | 2. Fine-tune ViT + ekstraksi fitur | `vit_meta{3,18}_ft{3,10,15}_frozen*.py` | Fase 1 fine-tune, fase 2 backbone dibekukan, lalu fitur CLS disimpan ke NumPy |
 | 3. BOHB | `run_bohb_pilih.sh` -> `bohb_head_mlp_v2.py` | Contoh: `bash run_bohb_pilih.sh ft15_frozen30 ft15_frozen30 30 30` |
 | 4. Rekap | `rekap_semua.py` | Menghasilkan `rekap_semua.txt` dan `rekap_semua_eksperimen.xlsx` |
+| 5. Analisis | `analisis_hasil.py` | Kurva ROC/PR, kurva training semua metrik, uji DeLong, bootstrap CI 95%, tabel waktu |
 
 Alat bantu: `cek_bohb.sh` (progres BOHB), `preflight_bohb.py` (estimasi waktu/biaya), `buat_excel.py`, `run_bohb.sh` (versi awal skrip BOHB).
+
+## Menjalankan ulang 4 eksperimen sekaligus
+
+| Kode | Eksperimen |
+|---|---|
+| E1 | ViT fine-tune 15 + frozen 30 epoch, tanpa augmentasi |
+| E2 | MetaNet + head default di atas fitur E1 |
+| E3 | MetaNet + head hasil BOHB di atas fitur E1 |
+| E4 | ViT dengan augmentasi (`AUGMENT=1`) -> fitur -> MetaNet + head hasil BOHB |
+| E3/E4 + refit | head BOHB dilatih ulang di train+val, threshold dari out-of-fold 5-fold per pasien |
+
+```
+bash setup_all.sh                 # data (sekali saja)
+bash jalankan_ulang.sh            # ViT x2 -> BOHB x2 (paralel) -> 5 seed + refit -> analisis -> paket hasil
+```
+
+`bash jalankan_ulang.sh config_lama` melewati pencarian BOHB untuk E3 dan memakai konfigurasi di `config_lama/`.
+BOHB juga mencari jadwal LR head (`--tune_schedule`): `warmup_frac` 0–0,2 dan `min_lr_ratio` 0–0,1.
+Threshold selalu dipilih dari validasi (refit: out-of-fold), model terbaik = val macro AUC tertinggi di E1–E4.
 
 ## Hasil
 

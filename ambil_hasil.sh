@@ -1,3 +1,7 @@
+#!/bin/bash
+# Salin file hasil yang kecil (CSV, JSON, log, rekap) dari arsip FINAL_skripsi ke folder hasil/.
+# File besar (.pth, .npy, .pkl, gambar) tidak ikut.
+# Pakai: bash ambil_hasil.sh /path/ke/folder_hasil_ekstrak_FINAL_skripsi
 set -e
 SRC=${1:?"isi path folder hasil ekstrak FINAL_skripsi"}
 DST="$(cd "$(dirname "$0")" && pwd)/hasil"

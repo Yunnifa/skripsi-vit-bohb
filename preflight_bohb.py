@@ -1,3 +1,19 @@
+#!/usr/bin/env python3
+# ==============================================================================
+# preflight_bohb.py: uji bohb_head_mlp_v2.py di GPU Pod sebelum run besar (+- 3-5 menit)
+#
+# Yang dilakukan:
+#   1. Membuat fitur acak berukuran sama dengan fitur asli (di folder sementara).
+#   2. Menjalankan bohb_head_mlp_v2.py ASLI dengan budget kecil. Jadi import library,
+#      self-test KDE, jalur GPU, penulisan CSV, dan evaluasi test ikut teruji.
+#   3. Mengukur waktu per step: satu proses, lalu dua proses bersamaan.
+#   4. Menghitung durasi dan biaya run sungguhan, lalu membandingkannya dengan budget.
+#
+# Tidak menyentuh /workspace/checkpoints. Fitur acak hanya untuk mengukur waktu.
+#
+# Jalankan:
+#   python3 preflight_bohb.py --gpu_per_jam 0.27 --disk_gb 150
+# ==============================================================================
 import argparse, json, os, shutil, subprocess, sys, tempfile, time
 import numpy as np
 import pandas as pd

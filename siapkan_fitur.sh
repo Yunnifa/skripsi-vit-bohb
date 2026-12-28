@@ -1,3 +1,9 @@
+#!/bin/bash
+# ==============================================================================
+# siapkan_fitur.sh — JALUR A: pakai fitur ViT yang sudah didownload (fitur_model.tar)
+# Gabungkan part (kalau diupload terpisah), ekstrak, lalu cek isi fitur.
+# Jalankan: bash /workspace/siapkan_fitur.sh
+# ==============================================================================
 set -e
 cd /workspace
 
@@ -32,5 +38,5 @@ for m in ["meta3", "meta18"]:
         print(f"   {s:<5} X{X.shape} M{M.shape} Y{Y.shape} {'OK' if good else '!!! SALAH'}")
     info = json.load(open(f"{d}/info.json"))
     print(f"   sumber: epoch {info['phase1_best_epoch']} fase 1, val AUC {info['phase1_best_val_auc']:.4f}")
-print("\n FITUR SIAP" if ok else "\n ADA MASALAH, jangan jalankan BOHB dulu"); sys.exit(0 if ok else 1)
+print("\n✅ FITUR SIAP" if ok else "\n❌ ADA MASALAH, jangan jalankan BOHB dulu"); sys.exit(0 if ok else 1)
 PYEOF

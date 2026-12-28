@@ -1,3 +1,5 @@
+#!/bin/bash
+# pakai: bash run_bohb_pilih.sh <exp_meta18> <exp_meta3> [iters] [max_budget]
 cd /workspace
 E18=${1:?exp meta18}; E3=${2:?exp meta3}; ITERS=${3:-50}; MAXB=${4:-30}
 export OMP_NUM_THREADS=1
@@ -19,4 +21,4 @@ P2=$!
 wait $P1 $P2; kill $BK 2>/dev/null; backup
 python3 rekap_semua.py > rekap_semua.txt 2>&1
 tar -czf hasil_bohb_$E18.tar.gz rekap_semua_eksperimen.xlsx rekap_semua.txt checkpoints/bohb_mlp_*_$E18/ checkpoints/bohb_mlp_*_$E3/ bohb_mlp_*.log 2>/dev/null
-ls -lh hasil_bohb_$E18.tar.gz; echo " $(date) SELESAI. DOWNLOAD hasil_bohb_$E18.tar.gz, baru destroy instance."
+ls -lh hasil_bohb_$E18.tar.gz; echo "✅ $(date) SELESAI. DOWNLOAD hasil_bohb_$E18.tar.gz, baru destroy instance."

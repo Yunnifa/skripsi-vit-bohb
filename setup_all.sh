@@ -1,3 +1,9 @@
+#!/bin/bash
+# ==============================================================================
+# setup_all.sh — download, extract, resize ChestX-ray14 + buat data_with_history.pkl (H2)
+# HANYA dipakai kalau fitur ViT TIDAK ada (jalur B). Jalur A (punya fitur) tidak perlu ini.
+# Jalankan: bash /workspace/setup_all.sh   (aman diulang, bagian yang selesai dilewati)
+# ==============================================================================
 set -e
 D=/workspace/nih14_data
 mkdir -p $D && cd $D

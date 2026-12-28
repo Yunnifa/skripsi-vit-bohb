@@ -1,0 +1,80 @@
+{
+  "best_config": {
+    "num_hidden_layers": 1,
+    "hidden_dim": 693,
+    "activation": "PReLU",
+    "use_layernorm": true,
+    "dropout": 0.4492803023374,
+    "lr": 9.69202532e-05,
+    "optimizer": "Adamax",
+    "batch_size": 64
+  },
+  "budgets": [
+    3,
+    9,
+    27
+  ],
+  "iters": 30,
+  "eta": 3,
+  "n_evaluations": 200,
+  "n_model_based": 104,
+  "search_space": {
+    "num_hidden_layers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "hidden_dim": [
+      50,
+      3075
+    ],
+    "activation": [
+      "ReLU",
+      "GELU",
+      "LeakyReLU",
+      "SiLU",
+      "ELU",
+      "SELU",
+      "Tanh",
+      "Sigmoid",
+      "Hardswish",
+      "Mish",
+      "PReLU",
+      "CELU",
+      "Softplus",
+      "Softsign",
+      "RReLU"
+    ],
+    "use_layernorm": [
+      true,
+      false
+    ],
+    "dropout": [
+      0.0,
+      0.5
+    ],
+    "lr": [
+      1e-05,
+      0.1
+    ],
+    "optimizer": [
+      "SGD",
+      "SGD_Momentum",
+      "Adam",
+      "AdamW",
+      "RMSprop",
+      "Adadelta",
+      "Adagrad",
+      "Adamax",
+      "NAdam",
+      "RAdam"
+    ],
+    "batch_size": [
+      8,
+      16,
+      32,
+      64
+    ]
+  }
+}
