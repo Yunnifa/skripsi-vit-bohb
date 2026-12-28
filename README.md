@@ -26,8 +26,6 @@ Alat bantu: `cek_bohb.sh` (progres BOHB), `preflight_bohb.py` (estimasi waktu/bi
 
 ## Menjalankan ulang 4 eksperimen sekaligus
 
-> Catatan: skripsi membahas E1, E2, dan E3. E4 adalah percobaan tambahan dan tidak dibahas di skripsi.
-
 | Kode | Eksperimen |
 |---|---|
 | E1 | ViT fine-tune 15 + frozen 30 epoch, tanpa augmentasi |
