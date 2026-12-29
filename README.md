@@ -182,4 +182,4 @@ Kode di repositori ini memakai [lisensi MIT](LICENSE). Dataset NIH ChestX-ray14 
 
 ## Penggunaan AI
 
-Kode di repositori ini ditulis dengan bantuan Claude (Anthropic), sebagian dikembangkan dari kode dosen pembimbing. Perancangan penelitian, pelaksanaan eksperimen, dan tanggung jawab atas hasilnya ada pada penulis.
+Kode di repositori ini ditulis dengan bantuan Claude (Anthropic), dengan alur penelitian yang diarahkan oleh dosen pembimbing. Perancangan penelitian, pelaksanaan eksperimen, dan tanggung jawab atas hasilnya ada pada penulis.

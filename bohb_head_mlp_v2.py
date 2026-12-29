@@ -2,7 +2,7 @@
 # ==============================================================================
 # bohb_head_mlp.py — BOHB untuk MetaNet + MLP head di atas fitur ViT yang DIBEKUKAN
 #
-# Turunan bohb_head.py (alur dosen, format fitur, MetaNet, resume CSV, pembanding
+# Turunan bohb_head.py (alur sesuai arahan dosen, format fitur, MetaNet, resume CSV, pembanding
 # default tetap sama). Perubahan:
 #   1. Search space MLP head: 0–3 hidden layer, hidden_dim 50–3075, 15 aktivasi,
 #      LayerNorm on/off, dropout, lr, batch size, 10 optimizer
