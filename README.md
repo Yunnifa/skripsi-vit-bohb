@@ -142,15 +142,13 @@ Semua skrip memakai path `/workspace/...` dan dijalankan dari folder yang sama.
 
 Alat bantu: `cek_bohb.sh` (progres BOHB), `preflight_bohb.py` (estimasi waktu/biaya), `buat_excel.py`, `run_bohb.sh` (versi awal skrip BOHB).
 
-## Menjalankan ulang 4 eksperimen sekaligus
+## Menjalankan ulang eksperimen
 
 | Kode | Eksperimen |
 |---|---|
 | E1 | ViT fine-tune 15 + frozen 30 epoch, tanpa augmentasi |
 | E2 | MetaNet + head default di atas fitur E1 |
 | E3 | MetaNet + head hasil BOHB di atas fitur E1 |
-| E4 | ViT dengan augmentasi (`AUGMENT=1`) -> fitur -> MetaNet + head hasil BOHB |
-| E3/E4 + refit | head BOHB dilatih ulang di train+val, threshold dari out-of-fold 5-fold per pasien |
 
 ```
 bash setup_all.sh                 # data (sekali saja)
@@ -159,7 +157,7 @@ bash jalankan_ulang.sh            # ViT x2 -> BOHB x2 (paralel) -> 5 seed + refi
 
 `bash jalankan_ulang.sh config_lama` melewati pencarian BOHB untuk E3 dan memakai konfigurasi di `config_lama/`.
 BOHB juga mencari jadwal LR head (`--tune_schedule`): `warmup_frac` 0–0,2 dan `min_lr_ratio` 0–0,1.
-Threshold selalu dipilih dari validasi (refit: out-of-fold), model terbaik = val macro AUC tertinggi di E1–E4.
+Threshold selalu dipilih dari validasi. Script ini juga menjalankan percobaan tambahan dengan augmentasi (`AUGMENT=1`) di luar lingkup skripsi, sehingga waktunya lebih lama.
 
 ## Kesesuaian dengan skripsi
 
