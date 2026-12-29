@@ -15,6 +15,6 @@ Folder ini memuat hasil Eksperimen 1 (ViT), Eksperimen 2 (head default), dan Eks
 | `bohb_mlp_meta18_ft15/best_config_*.json` | Tabel 4.7, Tabel 4.11 |
 | `bohb_mlp_meta18_ft15/bohb_mlp_meta18.log` | Log lengkap pencarian BOHB |
 | `vit_meta18_ft15_frozen30/history_*.csv`, `bohb_mlp_meta18_ft15/history_*.csv` | Tabel L.8 sampai Tabel L.10 |
-| `gambar/` | Kurva ROC dan proses pencarian BOHB |
+| `gambar/` | Gambar 4.1 sampai Gambar 4.15 |
 
 Bobot model (`.pth`), fitur dan prediksi (`.npy`), serta dataset tidak disertakan karena ukurannya besar.
