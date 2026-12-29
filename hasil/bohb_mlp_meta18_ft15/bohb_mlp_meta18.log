@@ -1,0 +1,870 @@
+✅ BOHB_MLP_meta18_ft15 | device cuda | fitur dari /workspace/checkpoints/vit_meta18_ft15_frozen30/best_phase1_ViT_meta18_ft15_frozen30.pth (val AUC 0.8270)
+✅ Train 74,333 | Val 8,147 | Test 24,953 | metadata 18 dim
+✅ Jadwal LR ikut dicari: warmup_frac 0–0,2 | min_lr_ratio 0–0,1
+✅ Search space: HL 0–3 | hidden_dim 50–3075 | 15 aktivasi | 10 optimizer | batch [8, 16, 32, 64] | lr 1e-5–1e-1 | dropout 0–0.5
+✅ Self-test KDE: 10/10 konfigurasi dari model
+✅ BOHB: 50 iterasi | budget epoch [3, 9, 27] | eta 3 | ±337 evaluasi
+
+=== Iterasi 1/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it  0 cfg  0 |  3 ep | val AUC 0.8297 | NAdam lr 1.0e-04 bs 8 | HL 3 dim 523 ELU LN 0 do 0.09 | acak | 1.5 mnt
+   it  0 cfg  1 |  3 ep | val AUC 0.8285 | RAdam lr 5.5e-04 bs 64 | HL 2 dim 2038 ReLU LN 0 do 0.26 | acak | 0.2 mnt
+   it  0 cfg  2 |  3 ep | val AUC 0.8251 | AdamW lr 2.4e-05 bs 8 | HL 1 dim 327 SELU LN 1 do 0.17 | acak | 1.2 mnt
+   it  0 cfg  3 |  3 ep | val AUC 0.8278 | RAdam lr 4.9e-05 bs 16 | HL 2 dim 1482 Mish LN 0 do 0.25 | acak | 0.7 mnt
+   it  0 cfg  4 |  3 ep | val AUC 0.6851 | RMSprop lr 5.4e-02 bs 16 | HL 3 dim 96 SiLU LN 1 do 0.13 | acak | 0.7 mnt
+   it  0 cfg  5 |  3 ep | val AUC 0.5856 | SGD_Momentum lr 2.2e-03 bs 64 | HL 3 dim 130 Sigmoid LN 1 do 0.32 | acak | 0.2 mnt
+   it  0 cfg  6 |  3 ep | val AUC 0.7578 | SGD_Momentum lr 3.5e-04 bs 8 | HL 1 dim 2898 ReLU LN 1 do 0.27 | acak | 1.3 mnt
+   it  0 cfg  7 |  3 ep | val AUC 0.8205 | Adam lr 2.4e-02 bs 32 | HL 1 dim 1015 LeakyReLU LN 1 do 0.04 | acak | 0.3 mnt
+   it  0 cfg  8 |  3 ep | val AUC 0.8065 | NAdam lr 1.4e-05 bs 8 | HL 0 dim 2884 Mish LN 0 do 0.17 | acak | 1.1 mnt
+   it  0 cfg  0 |  9 ep | val AUC 0.8267 | NAdam lr 1.0e-04 bs 8 | HL 3 dim 523 ELU LN 0 do 0.09 | acak | 4.6 mnt
+   it  0 cfg  1 |  9 ep | val AUC 0.8260 | RAdam lr 5.5e-04 bs 64 | HL 2 dim 2038 ReLU LN 0 do 0.26 | acak | 0.6 mnt
+   it  0 cfg  3 |  9 ep | val AUC 0.8291 | RAdam lr 4.9e-05 bs 16 | HL 2 dim 1482 Mish LN 0 do 0.25 | acak | 2.1 mnt
+   it  0 cfg  3 | 27 ep | val AUC 0.8282 | RAdam lr 4.9e-05 bs 16 | HL 2 dim 1482 Mish LN 0 do 0.25 | acak | 6.3 mnt
+
+=== Iterasi 2/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it  1 cfg  0 |  9 ep | val AUC 0.8306 | Adamax lr 4.5e-04 bs 64 | HL 2 dim 3047 Hardswish LN 1 do 0.40 | acak | 0.8 mnt
+   it  1 cfg  1 |  9 ep | val AUC 0.7911 | SGD lr 1.0e-02 bs 64 | HL 0 dim 2322 ELU LN 0 do 0.21 | acak | 0.3 mnt
+   it  1 cfg  2 |  9 ep | val AUC 0.8265 | NAdam lr 1.6e-05 bs 16 | HL 2 dim 352 Hardswish LN 1 do 0.15 | acak | 2.2 mnt
+   it  1 cfg  0 | 27 ep | val AUC 0.8298 | Adamax lr 4.5e-04 bs 64 | HL 2 dim 3047 Hardswish LN 1 do 0.40 | acak | 2.7 mnt
+
+=== Iterasi 3/50: [3] konfigurasi pada budget [27] epoch ===
+   it  2 cfg  0 | 27 ep | val AUC 0.8303 | NAdam lr 2.2e-05 bs 64 | HL 3 dim 1541 RReLU LN 0 do 0.24 | acak | 2.0 mnt
+   it  2 cfg  1 | 27 ep | val AUC 0.8306 | RAdam lr 2.3e-05 bs 8 | HL 2 dim 2439 SiLU LN 1 do 0.40 | acak | 17.3 mnt
+   it  2 cfg  2 | 27 ep | val AUC 0.8139 | Adadelta lr 5.7e-03 bs 32 | HL 0 dim 2981 Softplus LN 1 do 0.35 | acak | 2.5 mnt
+
+=== Iterasi 4/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it  3 cfg  0 |  3 ep | val AUC 0.8288 | Adam lr 3.9e-05 bs 16 | HL 1 dim 2748 Sigmoid LN 0 do 0.20 | acak | 0.6 mnt
+   it  3 cfg  1 |  3 ep | val AUC 0.4944 | Adam lr 8.8e-02 bs 16 | HL 1 dim 2916 ReLU LN 1 do 0.41 | acak | 0.6 mnt
+   it  3 cfg  2 |  3 ep | val AUC 0.8283 | RAdam lr 5.5e-04 bs 32 | HL 1 dim 1049 Tanh LN 0 do 0.12 | acak | 0.3 mnt
+   it  3 cfg  3 |  3 ep | val AUC 0.6874 | SGD lr 2.2e-03 bs 32 | HL 2 dim 2307 Softplus LN 1 do 0.32 | acak | 0.3 mnt
+   it  3 cfg  4 |  3 ep | val AUC 0.8168 | Adadelta lr 7.6e-02 bs 8 | HL 0 dim 86 SELU LN 1 do 0.48 | acak | 1.1 mnt
+   it  3 cfg  5 |  3 ep | val AUC 0.7300 | SGD lr 1.2e-03 bs 64 | HL 1 dim 2983 ELU LN 1 do 0.28 | acak | 0.1 mnt
+   it  3 cfg  6 |  3 ep | val AUC 0.8190 | Adamax lr 6.8e-02 bs 64 | HL 1 dim 2819 LeakyReLU LN 0 do 0.37 | acak | 0.1 mnt
+   it  3 cfg  7 |  3 ep | val AUC 0.8078 | NAdam lr 8.3e-05 bs 64 | HL 0 dim 1224 Mish LN 0 do 0.32 | acak | 0.1 mnt
+   it  3 cfg  8 |  3 ep | val AUC 0.7992 | Adam lr 1.8e-02 bs 32 | HL 0 dim 986 SELU LN 1 do 0.27 | acak | 0.3 mnt
+   it  3 cfg  0 |  9 ep | val AUC 0.8283 | Adam lr 3.9e-05 bs 16 | HL 1 dim 2748 Sigmoid LN 0 do 0.20 | acak | 1.8 mnt
+   it  3 cfg  2 |  9 ep | val AUC 0.8242 | RAdam lr 5.5e-04 bs 32 | HL 1 dim 1049 Tanh LN 0 do 0.12 | acak | 0.9 mnt
+   it  3 cfg  6 |  9 ep | val AUC 0.8235 | Adamax lr 6.8e-02 bs 64 | HL 1 dim 2819 LeakyReLU LN 0 do 0.37 | acak | 0.4 mnt
+   it  3 cfg  0 | 27 ep | val AUC 0.8281 | Adam lr 3.9e-05 bs 16 | HL 1 dim 2748 Sigmoid LN 0 do 0.20 | acak | 5.3 mnt
+
+=== Iterasi 5/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it  4 cfg  0 |  9 ep | val AUC 0.8320 | RMSprop lr 2.1e-05 bs 64 | HL 2 dim 2831 LeakyReLU LN 1 do 0.29 | acak | 0.6 mnt
+   it  4 cfg  1 |  9 ep | val AUC 0.6415 | Adadelta lr 3.2e-04 bs 8 | HL 0 dim 3031 SELU LN 1 do 0.24 | acak | 3.6 mnt
+   it  4 cfg  2 |  9 ep | val AUC 0.6413 | SGD lr 1.2e-04 bs 8 | HL 1 dim 1305 Softplus LN 1 do 0.23 | acak | 3.3 mnt
+   it  4 cfg  0 | 27 ep | val AUC 0.8325 | RMSprop lr 2.1e-05 bs 64 | HL 2 dim 2831 LeakyReLU LN 1 do 0.29 | acak | 1.8 mnt
+
+=== Iterasi 6/50: [3] konfigurasi pada budget [27] epoch ===
+   it  5 cfg  0 | 27 ep | val AUC 0.7841 | RMSprop lr 6.0e-02 bs 32 | HL 0 dim 2376 SELU LN 0 do 0.28 | acak | 2.5 mnt
+   it  5 cfg  1 | 27 ep | val AUC 0.8168 | Adamax lr 3.3e-02 bs 32 | HL 1 dim 677 ReLU LN 1 do 0.14 | acak | 2.8 mnt
+   it  5 cfg  2 | 27 ep | val AUC 0.7697 | NAdam lr 2.6e-02 bs 16 | HL 0 dim 1624 GELU LN 1 do 0.39 | acak | 5.0 mnt
+
+=== Iterasi 7/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it  6 cfg  0 |  3 ep | val AUC 0.8214 | SGD_Momentum lr 6.6e-03 bs 32 | HL 1 dim 1927 RReLU LN 0 do 0.38 | acak | 0.3 mnt
+   it  6 cfg  1 |  3 ep | val AUC 0.8250 | Adamax lr 8.0e-03 bs 16 | HL 0 dim 325 GELU LN 1 do 0.28 | acak | 0.6 mnt
+   it  6 cfg  2 |  3 ep | val AUC 0.5197 | SGD lr 3.9e-05 bs 16 | HL 1 dim 2923 Tanh LN 0 do 0.43 | acak | 0.6 mnt
+   it  6 cfg  3 |  3 ep | val AUC 0.8266 | Adam lr 6.9e-05 bs 16 | HL 2 dim 1101 ELU LN 1 do 0.31 | acak | 0.7 mnt
+   it  6 cfg  4 |  3 ep | val AUC 0.8261 | NAdam lr 3.7e-03 bs 64 | HL 3 dim 470 Tanh LN 1 do 0.08 | acak | 0.2 mnt
+   it  6 cfg  5 |  3 ep | val AUC 0.8317 | RAdam lr 7.9e-05 bs 8 | HL 1 dim 1871 PReLU LN 1 do 0.49 | acak | 1.3 mnt
+   it  6 cfg  6 |  3 ep | val AUC 0.5239 | NAdam lr 3.8e-02 bs 8 | HL 1 dim 1127 SELU LN 0 do 0.27 | acak | 1.4 mnt
+   it  6 cfg  7 |  3 ep | val AUC 0.7722 | AdamW lr 4.8e-02 bs 16 | HL 1 dim 2693 Hardswish LN 1 do 0.04 | acak | 0.6 mnt
+   it  6 cfg  8 |  3 ep | val AUC 0.8178 | Adagrad lr 5.0e-02 bs 8 | HL 3 dim 1673 LeakyReLU LN 0 do 0.49 | acak | 1.4 mnt
+   it  6 cfg  5 |  9 ep | val AUC 0.8300 | RAdam lr 7.9e-05 bs 8 | HL 1 dim 1871 PReLU LN 1 do 0.49 | acak | 4.1 mnt
+   it  6 cfg  3 |  9 ep | val AUC 0.8304 | Adam lr 6.9e-05 bs 16 | HL 2 dim 1101 ELU LN 1 do 0.31 | acak | 2.3 mnt
+   it  6 cfg  4 |  9 ep | val AUC 0.8190 | NAdam lr 3.7e-03 bs 64 | HL 3 dim 470 Tanh LN 1 do 0.08 | acak | 0.6 mnt
+   it  6 cfg  3 | 27 ep | val AUC 0.8299 | Adam lr 6.9e-05 bs 16 | HL 2 dim 1101 ELU LN 1 do 0.31 | acak | 6.7 mnt
+
+=== Iterasi 8/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it  7 cfg  0 |  9 ep | val AUC 0.8208 | NAdam lr 2.2e-04 bs 8 | HL 3 dim 1929 ELU LN 0 do 0.06 | KDE | 5.3 mnt
+   it  7 cfg  1 |  9 ep | val AUC 0.8245 | AdamW lr 1.2e-05 bs 8 | HL 1 dim 205 SELU LN 1 do 0.13 | KDE | 3.7 mnt
+   it  7 cfg  2 |  9 ep | val AUC 0.8280 | Adam lr 3.2e-04 bs 16 | HL 2 dim 1114 Softsign LN 1 do 0.27 | KDE | 2.2 mnt
+   it  7 cfg  2 | 27 ep | val AUC 0.8282 | Adam lr 3.2e-04 bs 16 | HL 2 dim 1114 Softsign LN 1 do 0.27 | KDE | 6.8 mnt
+
+=== Iterasi 9/50: [3] konfigurasi pada budget [27] epoch ===
+   it  8 cfg  0 | 27 ep | val AUC 0.8264 | RAdam lr 4.8e-05 bs 16 | HL 2 dim 1668 Softsign LN 1 do 0.07 | KDE | 7.3 mnt
+   it  8 cfg  1 | 27 ep | val AUC 0.8275 | SGD_Momentum lr 7.1e-03 bs 16 | HL 1 dim 813 Softplus LN 0 do 0.02 | acak | 4.8 mnt
+   it  8 cfg  2 | 27 ep | val AUC 0.7080 | Adagrad lr 5.4e-05 bs 32 | HL 0 dim 2281 LeakyReLU LN 0 do 0.05 | acak | 2.3 mnt
+
+=== Iterasi 10/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it  9 cfg  0 |  3 ep | val AUC 0.8276 | RAdam lr 1.9e-04 bs 32 | HL 1 dim 762 Tanh LN 0 do 0.10 | KDE | 0.3 mnt
+   it  9 cfg  1 |  3 ep | val AUC 0.8249 | NAdam lr 1.3e-04 bs 64 | HL 3 dim 332 ELU LN 1 do 0.01 | KDE | 0.2 mnt
+   it  9 cfg  2 |  3 ep | val AUC 0.8270 | Adam lr 2.1e-05 bs 16 | HL 1 dim 2730 Sigmoid LN 0 do 0.25 | KDE | 0.6 mnt
+   it  9 cfg  3 |  3 ep | val AUC 0.8078 | RAdam lr 1.8e-02 bs 64 | HL 2 dim 3003 ReLU LN 0 do 0.05 | KDE | 0.3 mnt
+   it  9 cfg  4 |  3 ep | val AUC 0.8268 | SGD_Momentum lr 5.2e-03 bs 8 | HL 0 dim 1846 CELU LN 1 do 0.45 | acak | 1.0 mnt
+   it  9 cfg  5 |  3 ep | val AUC 0.6932 | Adadelta lr 1.8e-03 bs 16 | HL 0 dim 1824 SELU LN 0 do 0.28 | acak | 0.6 mnt
+   it  9 cfg  6 |  3 ep | val AUC 0.7944 | RMSprop lr 2.6e-03 bs 32 | HL 1 dim 3035 GELU LN 0 do 0.18 | acak | 0.3 mnt
+   it  9 cfg  7 |  3 ep | val AUC 0.8103 | NAdam lr 3.5e-03 bs 64 | HL 3 dim 1315 Tanh LN 1 do 0.00 | KDE | 0.2 mnt
+   it  9 cfg  8 |  3 ep | val AUC 0.8277 | RAdam lr 3.1e-04 bs 32 | HL 1 dim 327 Tanh LN 0 do 0.15 | KDE | 0.3 mnt
+   it  9 cfg  8 |  9 ep | val AUC 0.8282 | RAdam lr 3.1e-04 bs 32 | HL 1 dim 327 Tanh LN 0 do 0.15 | KDE | 0.9 mnt
+   it  9 cfg  0 |  9 ep | val AUC 0.8272 | RAdam lr 1.9e-04 bs 32 | HL 1 dim 762 Tanh LN 0 do 0.10 | KDE | 0.9 mnt
+   it  9 cfg  2 |  9 ep | val AUC 0.8300 | Adam lr 2.1e-05 bs 16 | HL 1 dim 2730 Sigmoid LN 0 do 0.25 | KDE | 1.9 mnt
+   it  9 cfg  2 | 27 ep | val AUC 0.8297 | Adam lr 2.1e-05 bs 16 | HL 1 dim 2730 Sigmoid LN 0 do 0.25 | KDE | 5.6 mnt
+
+=== Iterasi 11/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 10 cfg  0 |  9 ep | val AUC 0.8298 | RAdam lr 3.8e-04 bs 32 | HL 1 dim 890 Tanh LN 0 do 0.31 | KDE | 1.0 mnt
+   it 10 cfg  1 |  9 ep | val AUC 0.8273 | Adam lr 4.9e-05 bs 16 | HL 2 dim 912 SiLU LN 1 do 0.09 | acak | 2.3 mnt
+   it 10 cfg  2 |  9 ep | val AUC 0.8295 | Adam lr 2.7e-05 bs 16 | HL 1 dim 2655 Sigmoid LN 0 do 0.10 | KDE | 1.8 mnt
+   it 10 cfg  0 | 27 ep | val AUC 0.8242 | RAdam lr 3.8e-04 bs 32 | HL 1 dim 890 Tanh LN 0 do 0.31 | KDE | 3.1 mnt
+
+=== Iterasi 12/50: [3] konfigurasi pada budget [27] epoch ===
+   it 11 cfg  0 | 27 ep | val AUC 0.8098 | Adagrad lr 5.9e-05 bs 16 | HL 1 dim 2418 Sigmoid LN 0 do 0.36 | KDE | 5.8 mnt
+   it 11 cfg  1 | 27 ep | val AUC 0.8308 | Adam lr 1.5e-05 bs 16 | HL 1 dim 2378 Sigmoid LN 0 do 0.36 | KDE | 5.7 mnt
+   it 11 cfg  2 | 27 ep | val AUC 0.8301 | Adam lr 1.8e-05 bs 16 | HL 1 dim 2827 Sigmoid LN 0 do 0.25 | KDE | 5.8 mnt
+
+=== Iterasi 13/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 12 cfg  0 |  3 ep | val AUC 0.6654 | Adadelta lr 2.0e-03 bs 64 | HL 2 dim 2763 ELU LN 0 do 0.50 | acak | 0.3 mnt
+   it 12 cfg  1 |  3 ep | val AUC 0.7934 | RMSprop lr 1.7e-03 bs 16 | HL 2 dim 2862 Sigmoid LN 0 do 0.33 | acak | 0.7 mnt
+   it 12 cfg  2 |  3 ep | val AUC 0.8243 | Adam lr 5.1e-04 bs 16 | HL 3 dim 1452 Softsign LN 1 do 0.42 | KDE | 0.9 mnt
+   it 12 cfg  3 |  3 ep | val AUC 0.7171 | Adadelta lr 1.3e-03 bs 32 | HL 1 dim 2277 SiLU LN 1 do 0.10 | acak | 0.3 mnt
+   it 12 cfg  4 |  3 ep | val AUC 0.7024 | Adagrad lr 3.0e-04 bs 64 | HL 0 dim 1847 RReLU LN 0 do 0.16 | acak | 0.1 mnt
+   it 12 cfg  5 |  3 ep | val AUC 0.8296 | Adamax lr 5.3e-03 bs 64 | HL 2 dim 820 Softplus LN 0 do 0.40 | acak | 0.2 mnt
+   it 12 cfg  6 |  3 ep | val AUC 0.8280 | Adam lr 4.0e-05 bs 16 | HL 1 dim 2833 Sigmoid LN 0 do 0.29 | KDE | 0.6 mnt
+   it 12 cfg  7 |  3 ep | val AUC 0.8090 | Adamax lr 4.6e-05 bs 32 | HL 1 dim 806 Tanh LN 0 do 0.50 | KDE | 0.3 mnt
+   it 12 cfg  8 |  3 ep | val AUC 0.8265 | Adam lr 2.3e-05 bs 16 | HL 2 dim 2372 ELU LN 0 do 0.43 | KDE | 0.7 mnt
+   it 12 cfg  5 |  9 ep | val AUC 0.8286 | Adamax lr 5.3e-03 bs 64 | HL 2 dim 820 Softplus LN 0 do 0.40 | acak | 0.5 mnt
+   it 12 cfg  6 |  9 ep | val AUC 0.8300 | Adam lr 4.0e-05 bs 16 | HL 1 dim 2833 Sigmoid LN 0 do 0.29 | KDE | 2.0 mnt
+   it 12 cfg  8 |  9 ep | val AUC 0.8303 | Adam lr 2.3e-05 bs 16 | HL 2 dim 2372 ELU LN 0 do 0.43 | KDE | 2.3 mnt
+   it 12 cfg  8 | 27 ep | val AUC 0.8292 | Adam lr 2.3e-05 bs 16 | HL 2 dim 2372 ELU LN 0 do 0.43 | KDE | 7.0 mnt
+
+=== Iterasi 14/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 13 cfg  0 |  9 ep | val AUC 0.6941 | Adagrad lr 6.8e-05 bs 16 | HL 2 dim 2766 Sigmoid LN 1 do 0.50 | KDE | 2.5 mnt
+   it 13 cfg  1 |  9 ep | val AUC 0.5112 | NAdam lr 7.2e-02 bs 32 | HL 3 dim 2563 Softsign LN 0 do 0.46 | acak | 2.2 mnt
+   it 13 cfg  2 |  9 ep | val AUC 0.7675 | Adagrad lr 4.4e-05 bs 16 | HL 1 dim 1917 Sigmoid LN 0 do 0.48 | KDE | 1.7 mnt
+   it 13 cfg  2 | 27 ep | val AUC 0.7930 | Adagrad lr 4.4e-05 bs 16 | HL 1 dim 1917 Sigmoid LN 0 do 0.48 | KDE | 5.6 mnt
+
+=== Iterasi 15/50: [3] konfigurasi pada budget [27] epoch ===
+   it 14 cfg  0 | 27 ep | val AUC 0.7535 | RMSprop lr 2.3e-02 bs 8 | HL 0 dim 1788 LeakyReLU LN 0 do 0.37 | acak | 9.4 mnt
+   it 14 cfg  1 | 27 ep | val AUC 0.8070 | RAdam lr 3.4e-03 bs 8 | HL 0 dim 763 LeakyReLU LN 1 do 0.09 | acak | 11.5 mnt
+   it 14 cfg  2 | 27 ep | val AUC 0.8305 | RMSprop lr 6.0e-05 bs 64 | HL 2 dim 2496 LeakyReLU LN 1 do 0.38 | KDE | 1.8 mnt
+
+=== Iterasi 16/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 15 cfg  0 |  3 ep | val AUC 0.8298 | RAdam lr 2.7e-05 bs 8 | HL 2 dim 3022 LeakyReLU LN 1 do 0.38 | KDE | 2.2 mnt
+   it 15 cfg  1 |  3 ep | val AUC 0.6537 | SGD lr 3.1e-03 bs 32 | HL 2 dim 2772 Sigmoid LN 1 do 0.36 | acak | 0.3 mnt
+   it 15 cfg  2 |  3 ep | val AUC 0.8274 | Adam lr 1.2e-04 bs 16 | HL 2 dim 883 Softsign LN 1 do 0.26 | KDE | 0.8 mnt
+   it 15 cfg  3 |  3 ep | val AUC 0.8286 | RMSprop lr 4.4e-05 bs 64 | HL 2 dim 1470 PReLU LN 1 do 0.33 | KDE | 0.2 mnt
+   it 15 cfg  4 |  3 ep | val AUC 0.5333 | Adadelta lr 8.2e-05 bs 32 | HL 1 dim 251 RReLU LN 1 do 0.27 | acak | 0.3 mnt
+   it 15 cfg  5 |  3 ep | val AUC 0.8139 | AdamW lr 3.0e-03 bs 16 | HL 2 dim 2452 Sigmoid LN 1 do 0.07 | acak | 0.8 mnt
+   it 15 cfg  6 |  3 ep | val AUC 0.8147 | Adamax lr 4.4e-05 bs 64 | HL 2 dim 2149 LeakyReLU LN 1 do 0.31 | KDE | 0.2 mnt
+   it 15 cfg  7 |  3 ep | val AUC 0.8221 | RMSprop lr 1.5e-05 bs 64 | HL 2 dim 2338 LeakyReLU LN 1 do 0.23 | KDE | 0.2 mnt
+   it 15 cfg  8 |  3 ep | val AUC 0.8232 | RMSprop lr 2.8e-05 bs 64 | HL 2 dim 2896 LeakyReLU LN 0 do 0.41 | KDE | 0.2 mnt
+   it 15 cfg  0 |  9 ep | val AUC 0.8319 | RAdam lr 2.7e-05 bs 8 | HL 2 dim 3022 LeakyReLU LN 1 do 0.38 | KDE | 6.4 mnt
+   it 15 cfg  3 |  9 ep | val AUC 0.8293 | RMSprop lr 4.4e-05 bs 64 | HL 2 dim 1470 PReLU LN 1 do 0.33 | KDE | 0.6 mnt
+   it 15 cfg  2 |  9 ep | val AUC 0.8288 | Adam lr 1.2e-04 bs 16 | HL 2 dim 883 Softsign LN 1 do 0.26 | KDE | 2.4 mnt
+   it 15 cfg  0 | 27 ep | val AUC 0.8313 | RAdam lr 2.7e-05 bs 8 | HL 2 dim 3022 LeakyReLU LN 1 do 0.38 | KDE | 20.2 mnt
+
+=== Iterasi 17/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 16 cfg  0 |  9 ep | val AUC 0.8305 | RAdam lr 4.5e-05 bs 8 | HL 2 dim 1814 SiLU LN 1 do 0.48 | KDE | 4.9 mnt
+   it 16 cfg  1 |  9 ep | val AUC 0.8308 | Adamax lr 2.3e-03 bs 64 | HL 2 dim 2139 Hardswish LN 1 do 0.45 | KDE | 0.6 mnt
+   it 16 cfg  2 |  9 ep | val AUC 0.8196 | RMSprop lr 1.4e-05 bs 8 | HL 1 dim 2301 ReLU LN 1 do 0.12 | acak | 3.9 mnt
+   it 16 cfg  1 | 27 ep | val AUC 0.8287 | Adamax lr 2.3e-03 bs 64 | HL 2 dim 2139 Hardswish LN 1 do 0.45 | KDE | 1.8 mnt
+
+=== Iterasi 18/50: [3] konfigurasi pada budget [27] epoch ===
+   it 17 cfg  0 | 27 ep | val AUC 0.8268 | Adamax lr 6.7e-04 bs 16 | HL 2 dim 1196 SELU LN 1 do 0.27 | acak | 6.8 mnt
+   it 17 cfg  1 | 27 ep | val AUC 0.8309 | RMSprop lr 2.1e-05 bs 64 | HL 2 dim 2743 LeakyReLU LN 1 do 0.38 | KDE | 1.9 mnt
+   it 17 cfg  2 | 27 ep | val AUC 0.8119 | RMSprop lr 2.5e-03 bs 64 | HL 1 dim 86 SiLU LN 0 do 0.39 | acak | 1.3 mnt
+
+=== Iterasi 19/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 18 cfg  0 |  3 ep | val AUC 0.8278 | RAdam lr 7.0e-04 bs 64 | HL 3 dim 1262 Mish LN 1 do 0.29 | acak | 0.2 mnt
+   it 18 cfg  1 |  3 ep | val AUC 0.8061 | AdamW lr 2.4e-03 bs 8 | HL 3 dim 2247 GELU LN 1 do 0.13 | acak | 1.9 mnt
+   it 18 cfg  2 |  3 ep | val AUC 0.8271 | RMSprop lr 1.3e-05 bs 64 | HL 2 dim 2574 SELU LN 1 do 0.38 | KDE | 0.2 mnt
+   it 18 cfg  3 |  3 ep | val AUC 0.8107 | RMSprop lr 1.1e-05 bs 64 | HL 2 dim 1800 LeakyReLU LN 1 do 0.43 | KDE | 0.2 mnt
+   it 18 cfg  4 |  3 ep | val AUC 0.8294 | Adamax lr 2.7e-03 bs 32 | HL 0 dim 1793 Sigmoid LN 1 do 0.08 | acak | 0.3 mnt
+   it 18 cfg  5 |  3 ep | val AUC 0.8171 | RMSprop lr 5.3e-05 bs 8 | HL 3 dim 2412 LeakyReLU LN 1 do 0.38 | KDE | 1.8 mnt
+   it 18 cfg  6 |  3 ep | val AUC 0.8130 | SGD lr 2.3e-02 bs 8 | HL 0 dim 3030 Tanh LN 1 do 0.06 | acak | 1.0 mnt
+   it 18 cfg  7 |  3 ep | val AUC 0.8310 | RMSprop lr 3.9e-05 bs 64 | HL 2 dim 2970 LeakyReLU LN 1 do 0.45 | KDE | 0.2 mnt
+   it 18 cfg  8 |  3 ep | val AUC 0.8275 | RAdam lr 2.8e-05 bs 8 | HL 2 dim 1785 SiLU LN 1 do 0.44 | KDE | 1.5 mnt
+   it 18 cfg  7 |  9 ep | val AUC 0.8319 | RMSprop lr 3.9e-05 bs 64 | HL 2 dim 2970 LeakyReLU LN 1 do 0.45 | KDE | 0.6 mnt
+   it 18 cfg  4 |  9 ep | val AUC 0.8267 | Adamax lr 2.7e-03 bs 32 | HL 0 dim 1793 Sigmoid LN 1 do 0.08 | acak | 0.9 mnt
+   it 18 cfg  0 |  9 ep | val AUC 0.8266 | RAdam lr 7.0e-04 bs 64 | HL 3 dim 1262 Mish LN 1 do 0.29 | acak | 0.7 mnt
+   it 18 cfg  7 | 27 ep | val AUC 0.8316 | RMSprop lr 3.9e-05 bs 64 | HL 2 dim 2970 LeakyReLU LN 1 do 0.45 | KDE | 2.0 mnt
+
+=== Iterasi 20/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 19 cfg  0 |  9 ep | val AUC 0.8307 | RAdam lr 1.3e-05 bs 8 | HL 2 dim 2701 ReLU LN 1 do 0.47 | KDE | 6.2 mnt
+   it 19 cfg  1 |  9 ep | val AUC 0.8304 | RMSprop lr 7.0e-05 bs 64 | HL 2 dim 2101 CELU LN 1 do 0.37 | KDE | 0.5 mnt
+   it 19 cfg  2 |  9 ep | val AUC 0.8069 | NAdam lr 1.8e-05 bs 64 | HL 0 dim 1509 RReLU LN 0 do 0.27 | KDE | 0.4 mnt
+   it 19 cfg  0 | 27 ep | val AUC 0.8322 | RAdam lr 1.3e-05 bs 8 | HL 2 dim 2701 ReLU LN 1 do 0.47 | KDE | 18.8 mnt
+
+=== Iterasi 21/50: [3] konfigurasi pada budget [27] epoch ===
+   it 20 cfg  0 | 27 ep | val AUC 0.8264 | RAdam lr 3.4e-05 bs 8 | HL 0 dim 2354 LeakyReLU LN 1 do 0.41 | KDE | 13.3 mnt
+   it 20 cfg  1 | 27 ep | val AUC 0.8308 | RAdam lr 1.3e-05 bs 8 | HL 2 dim 2588 SiLU LN 1 do 0.42 | KDE | 17.9 mnt
+   it 20 cfg  2 | 27 ep | val AUC 0.8125 | RMSprop lr 9.5e-03 bs 64 | HL 0 dim 1197 LeakyReLU LN 0 do 0.30 | acak | 1.7 mnt
+
+=== Iterasi 22/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 21 cfg  0 |  3 ep | val AUC 0.5299 | SGD lr 2.4e-04 bs 64 | HL 1 dim 2833 RReLU LN 0 do 0.27 | acak | 0.2 mnt
+   it 21 cfg  1 |  3 ep | val AUC 0.8242 | NAdam lr 3.0e-05 bs 64 | HL 3 dim 1627 RReLU LN 0 do 0.23 | KDE | 0.2 mnt
+   it 21 cfg  2 |  3 ep | val AUC 0.7041 | SGD lr 9.9e-04 bs 32 | HL 3 dim 583 CELU LN 1 do 0.07 | acak | 0.5 mnt
+   it 21 cfg  3 |  3 ep | val AUC 0.6862 | SGD lr 1.1e-03 bs 16 | HL 0 dim 693 PReLU LN 0 do 0.11 | acak | 0.7 mnt
+   it 21 cfg  4 |  3 ep | val AUC 0.8290 | RMSprop lr 3.2e-05 bs 64 | HL 2 dim 3017 LeakyReLU LN 1 do 0.33 | KDE | 0.2 mnt
+   it 21 cfg  5 |  3 ep | val AUC 0.8046 | NAdam lr 2.2e-05 bs 64 | HL 3 dim 1440 GELU LN 0 do 0.29 | KDE | 0.2 mnt
+   it 21 cfg  6 |  3 ep | val AUC 0.5707 | SGD lr 6.0e-05 bs 8 | HL 2 dim 3069 Tanh LN 1 do 0.46 | KDE | 1.8 mnt
+   it 21 cfg  7 |  3 ep | val AUC 0.8239 | NAdam lr 2.0e-05 bs 32 | HL 3 dim 1592 RReLU LN 1 do 0.27 | KDE | 0.5 mnt
+   it 21 cfg  8 |  3 ep | val AUC 0.8301 | RMSprop lr 3.3e-05 bs 64 | HL 2 dim 2685 LeakyReLU LN 1 do 0.25 | KDE | 0.2 mnt
+   it 21 cfg  8 |  9 ep | val AUC 0.8319 | RMSprop lr 3.3e-05 bs 64 | HL 2 dim 2685 LeakyReLU LN 1 do 0.25 | KDE | 0.7 mnt
+   it 21 cfg  4 |  9 ep | val AUC 0.8302 | RMSprop lr 3.2e-05 bs 64 | HL 2 dim 3017 LeakyReLU LN 1 do 0.33 | KDE | 0.7 mnt
+   it 21 cfg  1 |  9 ep | val AUC 0.8287 | NAdam lr 3.0e-05 bs 64 | HL 3 dim 1627 RReLU LN 0 do 0.23 | KDE | 0.6 mnt
+   it 21 cfg  8 | 27 ep | val AUC 0.8324 | RMSprop lr 3.3e-05 bs 64 | HL 2 dim 2685 LeakyReLU LN 1 do 0.25 | KDE | 1.8 mnt
+
+=== Iterasi 23/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 22 cfg  0 |  9 ep | val AUC 0.8261 | RAdam lr 1.1e-05 bs 64 | HL 2 dim 2473 SiLU LN 1 do 0.45 | KDE | 0.7 mnt
+   it 22 cfg  1 |  9 ep | val AUC 0.8275 | RAdam lr 1.4e-05 bs 8 | HL 2 dim 2807 ReLU LN 1 do 0.50 | KDE | 7.3 mnt
+   it 22 cfg  2 |  9 ep | val AUC 0.8309 | RMSprop lr 1.3e-05 bs 32 | HL 2 dim 2991 SiLU LN 1 do 0.46 | KDE | 1.5 mnt
+   it 22 cfg  2 | 27 ep | val AUC 0.8318 | RMSprop lr 1.3e-05 bs 32 | HL 2 dim 2991 SiLU LN 1 do 0.46 | KDE | 4.4 mnt
+
+=== Iterasi 24/50: [3] konfigurasi pada budget [27] epoch ===
+   it 23 cfg  0 | 27 ep | val AUC 0.8311 | RMSprop lr 1.4e-05 bs 64 | HL 2 dim 2804 LeakyReLU LN 1 do 0.27 | KDE | 2.1 mnt
+   it 23 cfg  1 | 27 ep | val AUC 0.8285 | RMSprop lr 2.6e-05 bs 64 | HL 2 dim 2927 ELU LN 1 do 0.30 | KDE | 2.2 mnt
+   it 23 cfg  2 | 27 ep | val AUC 0.8325 | RMSprop lr 5.0e-05 bs 64 | HL 2 dim 2710 LeakyReLU LN 1 do 0.47 | KDE | 2.2 mnt
+
+=== Iterasi 25/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 24 cfg  0 |  3 ep | val AUC 0.8283 | RAdam lr 3.8e-05 bs 16 | HL 2 dim 2950 LeakyReLU LN 1 do 0.42 | KDE | 1.3 mnt
+   it 24 cfg  1 |  3 ep | val AUC 0.8297 | RMSprop lr 3.2e-05 bs 64 | HL 1 dim 2831 SiLU LN 1 do 0.45 | KDE | 0.2 mnt
+   it 24 cfg  2 |  3 ep | val AUC 0.8302 | RAdam lr 4.7e-05 bs 64 | HL 2 dim 2940 RReLU LN 1 do 0.45 | KDE | 0.3 mnt
+   it 24 cfg  3 |  3 ep | val AUC 0.5589 | SGD lr 4.7e-05 bs 32 | HL 2 dim 2776 GELU LN 1 do 0.24 | KDE | 0.5 mnt
+   it 24 cfg  4 |  3 ep | val AUC 0.5920 | SGD_Momentum lr 1.2e-05 bs 8 | HL 2 dim 2755 Mish LN 1 do 0.44 | KDE | 1.8 mnt
+   it 24 cfg  5 |  3 ep | val AUC 0.8280 | RMSprop lr 4.9e-05 bs 64 | HL 2 dim 2640 LeakyReLU LN 1 do 0.48 | KDE | 0.2 mnt
+   it 24 cfg  6 |  3 ep | val AUC 0.8280 | RMSprop lr 2.0e-05 bs 64 | HL 2 dim 2908 LeakyReLU LN 1 do 0.20 | KDE | 0.3 mnt
+   it 24 cfg  7 |  3 ep | val AUC 0.5329 | SGD lr 2.2e-05 bs 64 | HL 2 dim 2940 LeakyReLU LN 1 do 0.42 | KDE | 0.2 mnt
+   it 24 cfg  8 |  3 ep | val AUC 0.8262 | AdamW lr 1.9e-05 bs 64 | HL 2 dim 2910 LeakyReLU LN 1 do 0.25 | KDE | 0.3 mnt
+   it 24 cfg  2 |  9 ep | val AUC 0.8320 | RAdam lr 4.7e-05 bs 64 | HL 2 dim 2940 RReLU LN 1 do 0.45 | KDE | 1.1 mnt
+   it 24 cfg  1 |  9 ep | val AUC 0.8307 | RMSprop lr 3.2e-05 bs 64 | HL 1 dim 2831 SiLU LN 1 do 0.45 | KDE | 0.7 mnt
+   it 24 cfg  0 |  9 ep | val AUC 0.8310 | RAdam lr 3.8e-05 bs 16 | HL 2 dim 2950 LeakyReLU LN 1 do 0.42 | KDE | 4.2 mnt
+   it 24 cfg  2 | 27 ep | val AUC 0.8312 | RAdam lr 4.7e-05 bs 64 | HL 2 dim 2940 RReLU LN 1 do 0.45 | KDE | 3.2 mnt
+
+=== Iterasi 26/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 25 cfg  0 |  9 ep | val AUC 0.8320 | RAdam lr 3.1e-05 bs 64 | HL 2 dim 2638 LeakyReLU LN 1 do 0.25 | KDE | 0.9 mnt
+   it 25 cfg  1 |  9 ep | val AUC 0.8297 | Adamax lr 5.4e-05 bs 64 | HL 3 dim 2531 LeakyReLU LN 1 do 0.30 | KDE | 1.1 mnt
+   it 25 cfg  2 |  9 ep | val AUC 0.8299 | RMSprop lr 3.2e-05 bs 64 | HL 3 dim 2982 LeakyReLU LN 1 do 0.25 | KDE | 1.3 mnt
+   it 25 cfg  0 | 27 ep | val AUC 0.8316 | RAdam lr 3.1e-05 bs 64 | HL 2 dim 2638 LeakyReLU LN 1 do 0.25 | KDE | 2.8 mnt
+
+=== Iterasi 27/50: [3] konfigurasi pada budget [27] epoch ===
+   it 26 cfg  0 | 27 ep | val AUC 0.8299 | RAdam lr 6.0e-05 bs 64 | HL 1 dim 2784 RReLU LN 1 do 0.45 | KDE | 2.1 mnt
+   it 26 cfg  1 | 27 ep | val AUC 0.8306 | RAdam lr 3.0e-05 bs 64 | HL 2 dim 2635 RReLU LN 1 do 0.37 | KDE | 2.8 mnt
+   it 26 cfg  2 | 27 ep | val AUC 0.8257 | Adam lr 2.4e-03 bs 32 | HL 2 dim 1569 CELU LN 1 do 0.50 | acak | 3.8 mnt
+
+=== Iterasi 28/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 27 cfg  0 |  3 ep | val AUC 0.8279 | AdamW lr 4.1e-05 bs 64 | HL 2 dim 2959 LeakyReLU LN 1 do 0.45 | KDE | 0.3 mnt
+   it 27 cfg  1 |  3 ep | val AUC 0.7379 | SGD_Momentum lr 3.2e-04 bs 64 | HL 2 dim 1941 Softsign LN 1 do 0.23 | acak | 0.3 mnt
+   it 27 cfg  2 |  3 ep | val AUC 0.8300 | AdamW lr 4.0e-04 bs 16 | HL 2 dim 1383 RReLU LN 1 do 0.26 | acak | 0.9 mnt
+   it 27 cfg  3 |  3 ep | val AUC 0.8216 | AdamW lr 2.4e-05 bs 64 | HL 2 dim 2667 LeakyReLU LN 1 do 0.42 | KDE | 0.3 mnt
+   it 27 cfg  4 |  3 ep | val AUC 0.8297 | AdamW lr 4.2e-05 bs 64 | HL 2 dim 2859 LeakyReLU LN 1 do 0.19 | KDE | 0.3 mnt
+   it 27 cfg  5 |  3 ep | val AUC 0.8282 | RMSprop lr 1.4e-05 bs 64 | HL 2 dim 2809 GELU LN 1 do 0.13 | KDE | 0.2 mnt
+   it 27 cfg  6 |  3 ep | val AUC 0.8294 | Adagrad lr 3.9e-02 bs 32 | HL 0 dim 873 Tanh LN 1 do 0.38 | acak | 0.3 mnt
+   it 27 cfg  7 |  3 ep | val AUC 0.8298 | AdamW lr 1.9e-05 bs 64 | HL 2 dim 2522 LeakyReLU LN 1 do 0.18 | KDE | 0.2 mnt
+   it 27 cfg  8 |  3 ep | val AUC 0.7690 | Adamax lr 7.7e-05 bs 32 | HL 2 dim 131 GELU LN 0 do 0.33 | acak | 0.3 mnt
+   it 27 cfg  2 |  9 ep | val AUC 0.8273 | AdamW lr 4.0e-04 bs 16 | HL 2 dim 1383 RReLU LN 1 do 0.26 | acak | 2.2 mnt
+   it 27 cfg  7 |  9 ep | val AUC 0.8317 | AdamW lr 1.9e-05 bs 64 | HL 2 dim 2522 LeakyReLU LN 1 do 0.18 | KDE | 0.7 mnt
+   it 27 cfg  4 |  9 ep | val AUC 0.8304 | AdamW lr 4.2e-05 bs 64 | HL 2 dim 2859 LeakyReLU LN 1 do 0.19 | KDE | 0.9 mnt
+   it 27 cfg  7 | 27 ep | val AUC 0.8302 | AdamW lr 1.9e-05 bs 64 | HL 2 dim 2522 LeakyReLU LN 1 do 0.18 | KDE | 2.0 mnt
+
+=== Iterasi 29/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 28 cfg  0 |  9 ep | val AUC 0.6651 | SGD_Momentum lr 1.8e-05 bs 32 | HL 2 dim 2983 SiLU LN 1 do 0.36 | KDE | 1.2 mnt
+   it 28 cfg  1 |  9 ep | val AUC 0.6125 | SGD lr 3.9e-05 bs 16 | HL 2 dim 2668 SiLU LN 1 do 0.30 | KDE | 2.5 mnt
+   it 28 cfg  2 |  9 ep | val AUC 0.7991 | Adamax lr 7.6e-03 bs 32 | HL 3 dim 1734 ELU LN 0 do 0.44 | acak | 1.3 mnt
+   it 28 cfg  2 | 27 ep | val AUC 0.8022 | Adamax lr 7.6e-03 bs 32 | HL 3 dim 1734 ELU LN 0 do 0.44 | acak | 3.8 mnt
+
+=== Iterasi 30/50: [3] konfigurasi pada budget [27] epoch ===
+   it 29 cfg  0 | 27 ep | val AUC 0.8284 | Adam lr 5.5e-05 bs 64 | HL 2 dim 2996 SELU LN 1 do 0.36 | KDE | 2.8 mnt
+   it 29 cfg  1 | 27 ep | val AUC 0.8304 | NAdam lr 2.1e-05 bs 16 | HL 2 dim 2940 LeakyReLU LN 1 do 0.44 | KDE | 10.8 mnt
+   it 29 cfg  2 | 27 ep | val AUC 0.7694 | Adagrad lr 1.9e-05 bs 64 | HL 2 dim 2623 PReLU LN 1 do 0.39 | KDE | 2.2 mnt
+
+=== Iterasi 31/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 30 cfg  0 |  3 ep | val AUC 0.5131 | Adadelta lr 2.9e-05 bs 64 | HL 2 dim 2702 ReLU LN 1 do 0.34 | KDE | 0.3 mnt
+   it 30 cfg  1 |  3 ep | val AUC 0.6172 | SGD_Momentum lr 2.8e-05 bs 8 | HL 2 dim 2660 ReLU LN 1 do 0.27 | KDE | 1.7 mnt
+   it 30 cfg  2 |  3 ep | val AUC 0.8275 | RAdam lr 1.5e-04 bs 64 | HL 2 dim 670 SiLU LN 1 do 0.33 | acak | 0.3 mnt
+   it 30 cfg  3 |  3 ep | val AUC 0.7935 | AdamW lr 1.4e-05 bs 32 | HL 2 dim 2923 Sigmoid LN 1 do 0.44 | KDE | 0.6 mnt
+   it 30 cfg  4 |  3 ep | val AUC 0.8277 | RAdam lr 2.4e-05 bs 32 | HL 2 dim 2537 ReLU LN 1 do 0.12 | KDE | 0.6 mnt
+   it 30 cfg  5 |  3 ep | val AUC 0.8213 | RMSprop lr 4.7e-05 bs 64 | HL 2 dim 2875 Sigmoid LN 1 do 0.47 | KDE | 0.3 mnt
+   it 30 cfg  6 |  3 ep | val AUC 0.5126 | Adadelta lr 1.4e-05 bs 32 | HL 2 dim 2682 Mish LN 1 do 0.14 | KDE | 0.7 mnt
+   it 30 cfg  7 |  3 ep | val AUC 0.5185 | SGD lr 1.8e-05 bs 8 | HL 2 dim 2795 SiLU LN 1 do 0.17 | KDE | 1.9 mnt
+   it 30 cfg  8 |  3 ep | val AUC 0.8272 | RMSprop lr 2.0e-05 bs 32 | HL 2 dim 2856 SiLU LN 1 do 0.46 | KDE | 0.5 mnt
+   it 30 cfg  4 |  9 ep | val AUC 0.8301 | RAdam lr 2.4e-05 bs 32 | HL 2 dim 2537 ReLU LN 1 do 0.12 | KDE | 1.8 mnt
+   it 30 cfg  2 |  9 ep | val AUC 0.8304 | RAdam lr 1.5e-04 bs 64 | HL 2 dim 670 SiLU LN 1 do 0.33 | acak | 0.8 mnt
+   it 30 cfg  8 |  9 ep | val AUC 0.8320 | RMSprop lr 2.0e-05 bs 32 | HL 2 dim 2856 SiLU LN 1 do 0.46 | KDE | 1.5 mnt
+   it 30 cfg  8 | 27 ep | val AUC 0.8317 | RMSprop lr 2.0e-05 bs 32 | HL 2 dim 2856 SiLU LN 1 do 0.46 | KDE | 4.5 mnt
+
+=== Iterasi 32/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 31 cfg  0 |  9 ep | val AUC 0.8307 | RMSprop lr 5.0e-05 bs 64 | HL 2 dim 2647 Softplus LN 1 do 0.49 | KDE | 0.8 mnt
+   it 31 cfg  1 |  9 ep | val AUC 0.8105 | RMSprop lr 3.7e-03 bs 32 | HL 0 dim 2702 ELU LN 0 do 0.06 | acak | 1.1 mnt
+   it 31 cfg  2 |  9 ep | val AUC 0.8309 | RMSprop lr 2.1e-05 bs 32 | HL 2 dim 3038 SiLU LN 1 do 0.42 | KDE | 1.5 mnt
+   it 31 cfg  2 | 27 ep | val AUC 0.8305 | RMSprop lr 2.1e-05 bs 32 | HL 2 dim 3038 SiLU LN 1 do 0.42 | KDE | 4.5 mnt
+
+=== Iterasi 33/50: [3] konfigurasi pada budget [27] epoch ===
+   it 32 cfg  0 | 27 ep | val AUC 0.8310 | Adam lr 1.1e-05 bs 64 | HL 2 dim 2833 Mish LN 1 do 0.23 | KDE | 2.8 mnt
+   it 32 cfg  1 | 27 ep | val AUC 0.7374 | Adagrad lr 1.2e-05 bs 8 | HL 2 dim 2759 ReLU LN 1 do 0.30 | KDE | 16.7 mnt
+   it 32 cfg  2 | 27 ep | val AUC 0.8303 | Adamax lr 2.4e-05 bs 64 | HL 2 dim 2770 RReLU LN 1 do 0.24 | KDE | 2.0 mnt
+
+=== Iterasi 34/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 33 cfg  0 |  3 ep | val AUC 0.8297 | RMSprop lr 7.0e-05 bs 64 | HL 2 dim 2575 CELU LN 0 do 0.30 | KDE | 0.2 mnt
+   it 33 cfg  1 |  3 ep | val AUC 0.8281 | RMSprop lr 1.1e-04 bs 64 | HL 3 dim 2837 LeakyReLU LN 1 do 0.35 | KDE | 0.3 mnt
+   it 33 cfg  2 |  3 ep | val AUC 0.5972 | SGD_Momentum lr 1.6e-05 bs 8 | HL 2 dim 2917 LeakyReLU LN 1 do 0.47 | KDE | 1.6 mnt
+   it 33 cfg  3 |  3 ep | val AUC 0.8197 | RAdam lr 2.7e-05 bs 64 | HL 2 dim 3021 LeakyReLU LN 1 do 0.50 | KDE | 0.4 mnt
+   it 33 cfg  4 |  3 ep | val AUC 0.8236 | Adamax lr 3.8e-05 bs 8 | HL 2 dim 3028 LeakyReLU LN 1 do 0.31 | KDE | 2.1 mnt
+   it 33 cfg  5 |  3 ep | val AUC 0.8225 | RMSprop lr 2.2e-05 bs 64 | HL 2 dim 2948 LeakyReLU LN 1 do 0.49 | KDE | 0.2 mnt
+   it 33 cfg  6 |  3 ep | val AUC 0.7518 | NAdam lr 2.1e-02 bs 16 | HL 3 dim 153 RReLU LN 0 do 0.18 | acak | 0.8 mnt
+   it 33 cfg  7 |  3 ep | val AUC 0.8228 | RAdam lr 2.6e-05 bs 64 | HL 2 dim 2991 LeakyReLU LN 1 do 0.48 | KDE | 0.3 mnt
+   it 33 cfg  8 |  3 ep | val AUC 0.8285 | RMSprop lr 2.7e-05 bs 64 | HL 2 dim 2867 LeakyReLU LN 1 do 0.22 | KDE | 0.2 mnt
+   it 33 cfg  0 |  9 ep | val AUC 0.8277 | RMSprop lr 7.0e-05 bs 64 | HL 2 dim 2575 CELU LN 0 do 0.30 | KDE | 0.6 mnt
+   it 33 cfg  8 |  9 ep | val AUC 0.8322 | RMSprop lr 2.7e-05 bs 64 | HL 2 dim 2867 LeakyReLU LN 1 do 0.22 | KDE | 0.7 mnt
+   it 33 cfg  1 |  9 ep | val AUC 0.8279 | RMSprop lr 1.1e-04 bs 64 | HL 3 dim 2837 LeakyReLU LN 1 do 0.35 | KDE | 1.1 mnt
+   it 33 cfg  8 | 27 ep | val AUC 0.8306 | RMSprop lr 2.7e-05 bs 64 | HL 2 dim 2867 LeakyReLU LN 1 do 0.22 | KDE | 2.0 mnt
+
+=== Iterasi 35/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 34 cfg  0 |  9 ep | val AUC 0.6907 | Adagrad lr 2.9e-05 bs 64 | HL 2 dim 2409 LeakyReLU LN 0 do 0.49 | acak | 0.7 mnt
+   it 34 cfg  1 |  9 ep | val AUC 0.8317 | RMSprop lr 8.5e-05 bs 64 | HL 2 dim 2701 LeakyReLU LN 1 do 0.47 | KDE | 0.7 mnt
+   it 34 cfg  2 |  9 ep | val AUC 0.8285 | RAdam lr 1.9e-05 bs 64 | HL 2 dim 2573 LeakyReLU LN 1 do 0.20 | KDE | 0.9 mnt
+   it 34 cfg  1 | 27 ep | val AUC 0.8306 | RMSprop lr 8.5e-05 bs 64 | HL 2 dim 2701 LeakyReLU LN 1 do 0.47 | KDE | 2.2 mnt
+
+=== Iterasi 36/50: [3] konfigurasi pada budget [27] epoch ===
+   it 35 cfg  0 | 27 ep | val AUC 0.8306 | Adam lr 5.4e-05 bs 64 | HL 2 dim 2714 Hardswish LN 1 do 0.46 | KDE | 2.6 mnt
+   it 35 cfg  1 | 27 ep | val AUC 0.8271 | RMSprop lr 3.5e-05 bs 32 | HL 2 dim 2729 SELU LN 1 do 0.31 | KDE | 4.0 mnt
+   it 35 cfg  2 | 27 ep | val AUC 0.6105 | SGD lr 2.9e-05 bs 64 | HL 2 dim 2943 SiLU LN 1 do 0.41 | KDE | 1.6 mnt
+
+=== Iterasi 37/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 36 cfg  0 |  3 ep | val AUC 0.8296 | Adam lr 3.3e-05 bs 32 | HL 1 dim 3010 SiLU LN 1 do 0.19 | KDE | 0.4 mnt
+   it 36 cfg  1 |  3 ep | val AUC 0.7990 | RAdam lr 1.4e-05 bs 64 | HL 2 dim 2716 ReLU LN 1 do 0.46 | KDE | 0.3 mnt
+   it 36 cfg  2 |  3 ep | val AUC 0.5399 | Adadelta lr 2.8e-05 bs 16 | HL 2 dim 2963 CELU LN 1 do 0.43 | KDE | 1.7 mnt
+   it 36 cfg  3 |  3 ep | val AUC 0.8287 | RAdam lr 3.6e-05 bs 64 | HL 2 dim 2818 GELU LN 1 do 0.31 | KDE | 0.3 mnt
+   it 36 cfg  4 |  3 ep | val AUC 0.6293 | SGD_Momentum lr 3.4e-05 bs 64 | HL 2 dim 2940 LeakyReLU LN 1 do 0.38 | KDE | 0.2 mnt
+   it 36 cfg  5 |  3 ep | val AUC 0.7261 | Adadelta lr 6.2e-03 bs 32 | HL 0 dim 2294 GELU LN 0 do 0.26 | acak | 0.4 mnt
+   it 36 cfg  6 |  3 ep | val AUC 0.8298 | RMSprop lr 1.2e-04 bs 16 | HL 1 dim 569 SiLU LN 0 do 0.26 | acak | 0.8 mnt
+   it 36 cfg  7 |  3 ep | val AUC 0.8143 | Adadelta lr 2.1e-02 bs 16 | HL 1 dim 2021 SELU LN 1 do 0.28 | acak | 0.8 mnt
+   it 36 cfg  8 |  3 ep | val AUC 0.5601 | Adadelta lr 3.8e-05 bs 32 | HL 2 dim 2513 SiLU LN 1 do 0.22 | KDE | 0.6 mnt
+   it 36 cfg  6 |  9 ep | val AUC 0.8260 | RMSprop lr 1.2e-04 bs 16 | HL 1 dim 569 SiLU LN 0 do 0.26 | acak | 2.5 mnt
+   it 36 cfg  0 |  9 ep | val AUC 0.8286 | Adam lr 3.3e-05 bs 32 | HL 1 dim 3010 SiLU LN 1 do 0.19 | KDE | 1.1 mnt
+   it 36 cfg  3 |  9 ep | val AUC 0.8313 | RAdam lr 3.6e-05 bs 64 | HL 2 dim 2818 GELU LN 1 do 0.31 | KDE | 0.9 mnt
+   it 36 cfg  3 | 27 ep | val AUC 0.8310 | RAdam lr 3.6e-05 bs 64 | HL 2 dim 2818 GELU LN 1 do 0.31 | KDE | 2.7 mnt
+
+=== Iterasi 38/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 37 cfg  0 |  9 ep | val AUC 0.5704 | SGD lr 3.4e-05 bs 8 | HL 2 dim 2999 LeakyReLU LN 1 do 0.35 | KDE | 4.6 mnt
+   it 37 cfg  1 |  9 ep | val AUC 0.7709 | SGD lr 3.4e-03 bs 16 | HL 1 dim 808 RReLU LN 0 do 0.37 | acak | 2.3 mnt
+   it 37 cfg  2 |  9 ep | val AUC 0.7753 | AdamW lr 6.8e-02 bs 16 | HL 0 dim 1120 Softsign LN 1 do 0.21 | acak | 2.2 mnt
+   it 37 cfg  2 | 27 ep | val AUC 0.8020 | AdamW lr 6.8e-02 bs 16 | HL 0 dim 1120 Softsign LN 1 do 0.21 | acak | 6.9 mnt
+
+=== Iterasi 39/50: [3] konfigurasi pada budget [27] epoch ===
+   it 38 cfg  0 | 27 ep | val AUC 0.8252 | Adadelta lr 7.5e-03 bs 32 | HL 2 dim 1126 ELU LN 0 do 0.14 | acak | 3.7 mnt
+   it 38 cfg  1 | 27 ep | val AUC 0.6396 | Adadelta lr 2.4e-05 bs 32 | HL 2 dim 2611 SiLU LN 1 do 0.17 | KDE | 5.4 mnt
+   it 38 cfg  2 | 27 ep | val AUC 0.8289 | RAdam lr 2.2e-05 bs 32 | HL 2 dim 2704 Sigmoid LN 1 do 0.35 | KDE | 5.1 mnt
+
+=== Iterasi 40/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 39 cfg  0 |  3 ep | val AUC 0.8286 | Adam lr 1.2e-04 bs 16 | HL 2 dim 1513 Sigmoid LN 0 do 0.07 | acak | 0.8 mnt
+   it 39 cfg  1 |  3 ep | val AUC 0.8263 | Adamax lr 1.2e-02 bs 32 | HL 0 dim 1061 Softsign LN 1 do 0.30 | acak | 0.4 mnt
+   it 39 cfg  2 |  3 ep | val AUC 0.5566 | Adadelta lr 5.7e-05 bs 8 | HL 2 dim 2947 ReLU LN 1 do 0.38 | KDE | 2.5 mnt
+   it 39 cfg  3 |  3 ep | val AUC 0.8258 | RMSprop lr 1.2e-04 bs 64 | HL 0 dim 2496 Hardswish LN 1 do 0.26 | KDE | 0.1 mnt
+   it 39 cfg  4 |  3 ep | val AUC 0.8149 | Adam lr 2.0e-05 bs 32 | HL 3 dim 1440 Softplus LN 0 do 0.30 | acak | 0.4 mnt
+   it 39 cfg  5 |  3 ep | val AUC 0.4869 | Adadelta lr 1.2e-05 bs 64 | HL 2 dim 2791 LeakyReLU LN 1 do 0.37 | KDE | 0.3 mnt
+   it 39 cfg  6 |  3 ep | val AUC 0.7953 | Adagrad lr 1.1e-04 bs 64 | HL 2 dim 2765 SELU LN 0 do 0.34 | KDE | 0.2 mnt
+   it 39 cfg  7 |  3 ep | val AUC 0.8283 | Adagrad lr 7.1e-02 bs 32 | HL 0 dim 2493 CELU LN 1 do 0.16 | acak | 0.3 mnt
+   it 39 cfg  8 |  3 ep | val AUC 0.8267 | RMSprop lr 1.8e-05 bs 64 | HL 2 dim 2830 LeakyReLU LN 0 do 0.27 | KDE | 0.2 mnt
+   it 39 cfg  0 |  9 ep | val AUC 0.8270 | Adam lr 1.2e-04 bs 16 | HL 2 dim 1513 Sigmoid LN 0 do 0.07 | acak | 2.1 mnt
+   it 39 cfg  7 |  9 ep | val AUC 0.8265 | Adagrad lr 7.1e-02 bs 32 | HL 0 dim 2493 CELU LN 1 do 0.16 | acak | 1.0 mnt
+   it 39 cfg  8 |  9 ep | val AUC 0.8298 | RMSprop lr 1.8e-05 bs 64 | HL 2 dim 2830 LeakyReLU LN 0 do 0.27 | KDE | 0.7 mnt
+   it 39 cfg  8 | 27 ep | val AUC 0.8296 | RMSprop lr 1.8e-05 bs 64 | HL 2 dim 2830 LeakyReLU LN 0 do 0.27 | KDE | 2.0 mnt
+
+=== Iterasi 41/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 40 cfg  0 |  9 ep | val AUC 0.8068 | Adadelta lr 1.7e-02 bs 64 | HL 1 dim 2265 Softsign LN 0 do 0.44 | acak | 0.7 mnt
+   it 40 cfg  1 |  9 ep | val AUC 0.7512 | Adagrad lr 1.5e-05 bs 16 | HL 2 dim 2848 Tanh LN 1 do 0.36 | KDE | 2.8 mnt
+   it 40 cfg  2 |  9 ep | val AUC 0.8240 | Adamax lr 3.3e-05 bs 64 | HL 2 dim 2830 Softplus LN 1 do 0.49 | KDE | 0.8 mnt
+   it 40 cfg  2 | 27 ep | val AUC 0.8295 | Adamax lr 3.3e-05 bs 64 | HL 2 dim 2830 Softplus LN 1 do 0.49 | KDE | 2.1 mnt
+
+=== Iterasi 42/50: [3] konfigurasi pada budget [27] epoch ===
+   it 41 cfg  0 | 27 ep | val AUC 0.8300 | RAdam lr 5.6e-05 bs 64 | HL 2 dim 2635 SiLU LN 1 do 0.24 | KDE | 2.2 mnt
+   it 41 cfg  1 | 27 ep | val AUC 0.8282 | RAdam lr 2.5e-05 bs 8 | HL 1 dim 2961 LeakyReLU LN 1 do 0.30 | KDE | 14.1 mnt
+   it 41 cfg  2 | 27 ep | val AUC 0.8300 | RAdam lr 5.8e-05 bs 8 | HL 2 dim 2705 CELU LN 1 do 0.48 | KDE | 20.9 mnt
+
+=== Iterasi 43/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 42 cfg  0 |  3 ep | val AUC 0.8298 | Adagrad lr 6.0e-02 bs 64 | HL 1 dim 3038 Hardswish LN 1 do 0.11 | acak | 0.1 mnt
+   it 42 cfg  1 |  3 ep | val AUC 0.8252 | NAdam lr 3.2e-05 bs 64 | HL 2 dim 2797 LeakyReLU LN 1 do 0.47 | KDE | 0.2 mnt
+   it 42 cfg  2 |  3 ep | val AUC 0.4585 | Adadelta lr 1.5e-05 bs 64 | HL 2 dim 2851 RReLU LN 1 do 0.29 | KDE | 0.3 mnt
+   it 42 cfg  3 |  3 ep | val AUC 0.5424 | Adadelta lr 2.5e-05 bs 8 | HL 2 dim 2661 LeakyReLU LN 1 do 0.16 | KDE | 2.6 mnt
+   it 42 cfg  4 |  3 ep | val AUC 0.8175 | RAdam lr 1.3e-05 bs 64 | HL 2 dim 2859 LeakyReLU LN 1 do 0.31 | KDE | 0.3 mnt
+   it 42 cfg  5 |  3 ep | val AUC 0.7718 | Adamax lr 6.2e-03 bs 16 | HL 3 dim 152 ELU LN 0 do 0.46 | acak | 0.9 mnt
+   it 42 cfg  6 |  3 ep | val AUC 0.8254 | RAdam lr 2.4e-05 bs 8 | HL 2 dim 3051 PReLU LN 0 do 0.22 | KDE | 2.8 mnt
+   it 42 cfg  7 |  3 ep | val AUC 0.7117 | Adagrad lr 4.1e-05 bs 64 | HL 2 dim 2714 Sigmoid LN 1 do 0.29 | KDE | 0.2 mnt
+   it 42 cfg  8 |  3 ep | val AUC 0.7429 | Adagrad lr 3.0e-05 bs 64 | HL 2 dim 2771 LeakyReLU LN 1 do 0.26 | KDE | 0.2 mnt
+   it 42 cfg  0 |  9 ep | val AUC 0.8253 | Adagrad lr 6.0e-02 bs 64 | HL 1 dim 3038 Hardswish LN 1 do 0.11 | acak | 0.7 mnt
+   it 42 cfg  6 |  9 ep | val AUC 0.8268 | RAdam lr 2.4e-05 bs 8 | HL 2 dim 3051 PReLU LN 0 do 0.22 | KDE | 7.1 mnt
+   it 42 cfg  1 |  9 ep | val AUC 0.8294 | NAdam lr 3.2e-05 bs 64 | HL 2 dim 2797 LeakyReLU LN 1 do 0.47 | KDE | 0.7 mnt
+   it 42 cfg  1 | 27 ep | val AUC 0.8313 | NAdam lr 3.2e-05 bs 64 | HL 2 dim 2797 LeakyReLU LN 1 do 0.47 | KDE | 2.2 mnt
+
+=== Iterasi 44/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 43 cfg  0 |  9 ep | val AUC 0.6620 | SGD lr 6.6e-04 bs 16 | HL 2 dim 216 Softplus LN 0 do 0.37 | acak | 1.8 mnt
+   it 43 cfg  1 |  9 ep | val AUC 0.7505 | Adagrad lr 5.0e-05 bs 16 | HL 2 dim 2771 GELU LN 1 do 0.46 | KDE | 2.4 mnt
+   it 43 cfg  2 |  9 ep | val AUC 0.8313 | RAdam lr 2.8e-05 bs 8 | HL 2 dim 2991 ReLU LN 1 do 0.46 | KDE | 6.1 mnt
+   it 43 cfg  2 | 27 ep | val AUC 0.8307 | RAdam lr 2.8e-05 bs 8 | HL 2 dim 2991 ReLU LN 1 do 0.46 | KDE | 22.3 mnt
+
+=== Iterasi 45/50: [3] konfigurasi pada budget [27] epoch ===
+   it 44 cfg  0 | 27 ep | val AUC 0.8273 | Adagrad lr 6.1e-03 bs 64 | HL 2 dim 282 LeakyReLU LN 0 do 0.06 | acak | 1.5 mnt
+   it 44 cfg  1 | 27 ep | val AUC 0.8280 | RAdam lr 2.3e-04 bs 64 | HL 3 dim 2526 RReLU LN 1 do 0.38 | KDE | 3.5 mnt
+   it 44 cfg  2 | 27 ep | val AUC 0.8323 | Adam lr 4.5e-05 bs 64 | HL 2 dim 2843 LeakyReLU LN 1 do 0.49 | KDE | 2.9 mnt
+
+=== Iterasi 46/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 45 cfg  0 |  3 ep | val AUC 0.8263 | AdamW lr 2.2e-05 bs 32 | HL 2 dim 2654 GELU LN 1 do 0.44 | KDE | 0.5 mnt
+   it 45 cfg  1 |  3 ep | val AUC 0.7481 | RAdam lr 8.9e-03 bs 8 | HL 0 dim 2052 Sigmoid LN 0 do 0.27 | acak | 1.4 mnt
+   it 45 cfg  2 |  3 ep | val AUC 0.8266 | AdamW lr 2.6e-05 bs 32 | HL 2 dim 2712 Softsign LN 1 do 0.46 | KDE | 0.6 mnt
+   it 45 cfg  3 |  3 ep | val AUC 0.7777 | Adam lr 3.2e-02 bs 32 | HL 3 dim 114 Tanh LN 1 do 0.44 | acak | 0.5 mnt
+✅ BOHB_MLP_meta18_ft15 | device cuda | fitur dari /workspace/checkpoints/vit_meta18_ft15_frozen30/best_phase1_ViT_meta18_ft15_frozen30.pth (val AUC 0.8270)
+✅ Train 74,333 | Val 8,147 | Test 24,953 | metadata 18 dim
+✅ Jadwal LR ikut dicari: warmup_frac 0–0,2 | min_lr_ratio 0–0,1
+✅ Search space: HL 0–3 | hidden_dim 50–3075 | 15 aktivasi | 10 optimizer | batch [8, 16, 32, 64] | lr 1e-5–1e-1 | dropout 0–0.5
+✅ Self-test KDE: 10/10 konfigurasi dari model
+✅ BOHB: 50 iterasi | budget epoch [3, 9, 27] | eta 3 | ±337 evaluasi
+🔁 304 evaluasi sebelumnya dibaca dari /workspace/checkpoints/bohb_mlp_meta18_ft15/bohb_runs_BOHB_MLP_meta18_ft15.csv
+
+=== Iterasi 1/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 2/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 3/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 4/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 5/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 6/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 7/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 8/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 9/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 10/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 11/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 12/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 13/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 14/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 15/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 16/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 17/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 18/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 19/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 20/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 21/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 22/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 23/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 24/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 25/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 26/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 27/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 28/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 29/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 30/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 31/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 32/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 33/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 34/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 35/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 36/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 37/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 38/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 39/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 40/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 41/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 42/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 43/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+
+=== Iterasi 44/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+
+=== Iterasi 45/50: [3] konfigurasi pada budget [27] epoch ===
+
+=== Iterasi 46/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 45 cfg  4 |  3 ep | val AUC 0.7977 | Adagrad lr 9.5e-05 bs 64 | HL 1 dim 2256 LeakyReLU LN 1 do 0.17 | KDE | 0.2 mnt
+   it 45 cfg  5 |  3 ep | val AUC 0.8168 | Adagrad lr 2.2e-04 bs 16 | HL 2 dim 2409 SELU LN 0 do 0.33 | KDE | 0.8 mnt
+   it 45 cfg  6 |  3 ep | val AUC 0.8254 | RMSprop lr 3.1e-05 bs 64 | HL 2 dim 2864 Tanh LN 1 do 0.44 | KDE | 0.2 mnt
+   it 45 cfg  7 |  3 ep | val AUC 0.8292 | NAdam lr 5.0e-05 bs 64 | HL 2 dim 2938 CELU LN 1 do 0.38 | KDE | 0.3 mnt
+   it 45 cfg  8 |  3 ep | val AUC 0.5449 | SGD lr 4.1e-05 bs 64 | HL 2 dim 2780 ReLU LN 1 do 0.46 | KDE | 0.2 mnt
+   it 45 cfg  7 |  9 ep | val AUC 0.8294 | NAdam lr 5.0e-05 bs 64 | HL 2 dim 2938 CELU LN 1 do 0.38 | KDE | 0.8 mnt
+   it 45 cfg  2 |  9 ep | val AUC 0.8241 | AdamW lr 2.6e-05 bs 32 | HL 2 dim 2712 Softsign LN 1 do 0.46 | KDE | 1.6 mnt
+   it 45 cfg  0 |  9 ep | val AUC 0.8313 | AdamW lr 2.2e-05 bs 32 | HL 2 dim 2654 GELU LN 1 do 0.44 | KDE | 1.4 mnt
+   it 45 cfg  0 | 27 ep | val AUC 0.8310 | AdamW lr 2.2e-05 bs 32 | HL 2 dim 2654 GELU LN 1 do 0.44 | KDE | 4.0 mnt
+
+=== Iterasi 47/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 46 cfg  0 |  9 ep | val AUC 0.8239 | Adam lr 5.9e-04 bs 64 | HL 1 dim 611 ELU LN 0 do 0.00 | acak | 0.5 mnt
+   it 46 cfg  1 |  9 ep | val AUC 0.8273 | Adamax lr 2.3e-05 bs 32 | HL 2 dim 2796 LeakyReLU LN 1 do 0.40 | KDE | 1.2 mnt
+   it 46 cfg  2 |  9 ep | val AUC 0.8309 | RAdam lr 3.3e-05 bs 64 | HL 2 dim 2607 LeakyReLU LN 1 do 0.27 | KDE | 0.7 mnt
+   it 46 cfg  2 | 27 ep | val AUC 0.8300 | RAdam lr 3.3e-05 bs 64 | HL 2 dim 2607 LeakyReLU LN 1 do 0.27 | KDE | 2.1 mnt
+
+=== Iterasi 48/50: [3] konfigurasi pada budget [27] epoch ===
+   it 47 cfg  0 | 27 ep | val AUC 0.8271 | SGD_Momentum lr 6.9e-02 bs 32 | HL 1 dim 174 Mish LN 0 do 0.22 | acak | 3.6 mnt
+   it 47 cfg  1 | 27 ep | val AUC 0.8265 | RAdam lr 8.9e-04 bs 64 | HL 0 dim 655 Hardswish LN 0 do 0.32 | acak | 1.8 mnt
+   it 47 cfg  2 | 27 ep | val AUC 0.8314 | Adam lr 2.3e-05 bs 64 | HL 2 dim 2816 LeakyReLU LN 1 do 0.40 | KDE | 2.9 mnt
+
+=== Iterasi 49/50: [9, 3, 1] konfigurasi pada budget [3, 9, 27] epoch ===
+   it 48 cfg  0 |  3 ep | val AUC 0.8290 | Adam lr 3.0e-05 bs 64 | HL 2 dim 2710 LeakyReLU LN 1 do 0.41 | KDE | 0.3 mnt
+   it 48 cfg  1 |  3 ep | val AUC 0.8264 | RAdam lr 6.4e-04 bs 64 | HL 2 dim 2969 CELU LN 1 do 0.03 | acak | 0.4 mnt
+   it 48 cfg  2 |  3 ep | val AUC 0.8266 | RAdam lr 1.9e-05 bs 32 | HL 2 dim 2629 Hardswish LN 1 do 0.24 | KDE | 0.5 mnt
+   it 48 cfg  3 |  3 ep | val AUC 0.7999 | SGD lr 4.1e-02 bs 64 | HL 0 dim 1873 GELU LN 1 do 0.31 | acak | 0.2 mnt
+   it 48 cfg  4 |  3 ep | val AUC 0.7161 | AdamW lr 1.0e-05 bs 64 | HL 0 dim 2421 LeakyReLU LN 1 do 0.14 | KDE | 0.2 mnt
+   it 48 cfg  5 |  3 ep | val AUC 0.8286 | Adam lr 4.3e-05 bs 64 | HL 2 dim 2870 LeakyReLU LN 1 do 0.47 | KDE | 0.2 mnt
+   it 48 cfg  6 |  3 ep | val AUC 0.8263 | NAdam lr 3.7e-05 bs 64 | HL 2 dim 2863 LeakyReLU LN 1 do 0.49 | KDE | 0.2 mnt
+   it 48 cfg  7 |  3 ep | val AUC 0.8227 | Adamax lr 2.3e-05 bs 32 | HL 3 dim 2212 SiLU LN 1 do 0.11 | acak | 0.5 mnt
+   it 48 cfg  8 |  3 ep | val AUC 0.7543 | Adagrad lr 2.2e-05 bs 64 | HL 2 dim 2786 CELU LN 1 do 0.40 | KDE | 0.2 mnt
+   it 48 cfg  0 |  9 ep | val AUC 0.8312 | Adam lr 3.0e-05 bs 64 | HL 2 dim 2710 LeakyReLU LN 1 do 0.41 | KDE | 0.8 mnt
+   it 48 cfg  5 |  9 ep | val AUC 0.8309 | Adam lr 4.3e-05 bs 64 | HL 2 dim 2870 LeakyReLU LN 1 do 0.47 | KDE | 0.8 mnt
+   it 48 cfg  2 |  9 ep | val AUC 0.8289 | RAdam lr 1.9e-05 bs 32 | HL 2 dim 2629 Hardswish LN 1 do 0.24 | KDE | 1.4 mnt
+   it 48 cfg  0 | 27 ep | val AUC 0.8321 | Adam lr 3.0e-05 bs 64 | HL 2 dim 2710 LeakyReLU LN 1 do 0.41 | KDE | 2.3 mnt
+
+=== Iterasi 50/50: [3, 1] konfigurasi pada budget [9, 27] epoch ===
+   it 49 cfg  0 |  9 ep | val AUC 0.8311 | Adam lr 3.9e-05 bs 64 | HL 2 dim 2848 GELU LN 1 do 0.48 | KDE | 0.7 mnt
+   it 49 cfg  1 |  9 ep | val AUC 0.8081 | RMSprop lr 7.4e-03 bs 32 | HL 0 dim 2641 PReLU LN 0 do 0.49 | acak | 0.8 mnt
+   it 49 cfg  2 |  9 ep | val AUC 0.6617 | SGD_Momentum lr 2.7e-05 bs 64 | HL 2 dim 2700 LeakyReLU LN 1 do 0.21 | KDE | 0.5 mnt
+   it 49 cfg  0 | 27 ep | val AUC 0.8312 | Adam lr 3.9e-05 bs 64 | HL 2 dim 2848 GELU LN 1 do 0.48 | KDE | 2.1 mnt
+
+✅ BOHB selesai - 0.58 jam (sesi ini) | 337 evaluasi | 211 dari model KDE, 126 acak
+🏆 Konfigurasi terbaik (val AUC 0.8325 @ 27 epoch): {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792}
+
+🚀 Final default seed 42: {'num_hidden_layers': 0, 'hidden_dim': 512, 'activation': 'ReLU', 'use_layernorm': True, 'dropout': 0.0, 'lr': 0.03, 'optimizer': 'SGD_Momentum', 'batch_size': 16, 'warmup_frac': 0.05, 'min_lr_ratio': 0.0} | 27 epoch
+     ep   1/27 | val AUC 0.8142  *
+     ep   2/27 | val AUC 0.8217  *
+     ep   3/27 | val AUC 0.8238  *
+     ep   4/27 | val AUC 0.8250  *
+     ep   5/27 | val AUC 0.8242
+     ep   6/27 | val AUC 0.8255  *
+     ep   7/27 | val AUC 0.8246
+     ep   8/27 | val AUC 0.8241
+     ep   9/27 | val AUC 0.8245
+     ep  10/27 | val AUC 0.8252
+     ep  11/27 | val AUC 0.8261  *
+     ep  12/27 | val AUC 0.8243
+     ep  13/27 | val AUC 0.8242
+     ep  14/27 | val AUC 0.8229
+     ep  15/27 | val AUC 0.8234
+     ep  16/27 | val AUC 0.8215
+     ep  17/27 | val AUC 0.8200
+     ep  18/27 | val AUC 0.8229
+     ep  19/27 | val AUC 0.8224
+     ep  20/27 | val AUC 0.8207
+     ep  21/27 | val AUC 0.8213
+     ep  22/27 | val AUC 0.8212
+     ep  23/27 | val AUC 0.8203
+     ep  24/27 | val AUC 0.8210
+     ep  25/27 | val AUC 0.8203
+     ep  26/27 | val AUC 0.8209
+     ep  27/27 | val AUC 0.8214
+   ✅ val AUC 0.8261 (epoch 11) | TEST macro AUC 0.7760 | acc 0.6136 sens 0.7990 spec 0.5913
+
+🚀 Final default seed 43: {'num_hidden_layers': 0, 'hidden_dim': 512, 'activation': 'ReLU', 'use_layernorm': True, 'dropout': 0.0, 'lr': 0.03, 'optimizer': 'SGD_Momentum', 'batch_size': 16, 'warmup_frac': 0.05, 'min_lr_ratio': 0.0} | 27 epoch
+     ep   1/27 | val AUC 0.8156  *
+     ep   2/27 | val AUC 0.8254  *
+     ep   3/27 | val AUC 0.8232
+     ep   4/27 | val AUC 0.8246
+     ep   5/27 | val AUC 0.8264  *
+     ep   6/27 | val AUC 0.8244
+     ep   7/27 | val AUC 0.8241
+     ep   8/27 | val AUC 0.8225
+     ep   9/27 | val AUC 0.8215
+     ep  10/27 | val AUC 0.8207
+     ep  11/27 | val AUC 0.8229
+     ep  12/27 | val AUC 0.8246
+     ep  13/27 | val AUC 0.8236
+     ep  14/27 | val AUC 0.8229
+     ep  15/27 | val AUC 0.8205
+     ep  16/27 | val AUC 0.8235
+     ep  17/27 | val AUC 0.8221
+     ep  18/27 | val AUC 0.8227
+     ep  19/27 | val AUC 0.8230
+     ep  20/27 | val AUC 0.8209
+     ep  21/27 | val AUC 0.8212
+     ep  22/27 | val AUC 0.8206
+     ep  23/27 | val AUC 0.8210
+     ep  24/27 | val AUC 0.8203
+     ep  25/27 | val AUC 0.8208
+     ep  26/27 | val AUC 0.8198
+     ep  27/27 | val AUC 0.8194
+   ✅ seed 43: val AUC 0.8264 | TEST AUC 0.7774 | acc 0.6051 sens 0.8119 spec 0.5829
+
+🚀 Final default seed 44: {'num_hidden_layers': 0, 'hidden_dim': 512, 'activation': 'ReLU', 'use_layernorm': True, 'dropout': 0.0, 'lr': 0.03, 'optimizer': 'SGD_Momentum', 'batch_size': 16, 'warmup_frac': 0.05, 'min_lr_ratio': 0.0} | 27 epoch
+     ep   1/27 | val AUC 0.8065  *
+     ep   2/27 | val AUC 0.8220  *
+     ep   3/27 | val AUC 0.8250  *
+     ep   4/27 | val AUC 0.8256  *
+     ep   5/27 | val AUC 0.8251
+     ep   6/27 | val AUC 0.8225
+     ep   7/27 | val AUC 0.8232
+     ep   8/27 | val AUC 0.8233
+     ep   9/27 | val AUC 0.8223
+     ep  10/27 | val AUC 0.8229
+     ep  11/27 | val AUC 0.8244
+     ep  12/27 | val AUC 0.8251
+     ep  13/27 | val AUC 0.8237
+     ep  14/27 | val AUC 0.8223
+     ep  15/27 | val AUC 0.8226
+     ep  16/27 | val AUC 0.8236
+     ep  17/27 | val AUC 0.8227
+     ep  18/27 | val AUC 0.8228
+     ep  19/27 | val AUC 0.8230
+     ep  20/27 | val AUC 0.8215
+     ep  21/27 | val AUC 0.8206
+     ep  22/27 | val AUC 0.8200
+     ep  23/27 | val AUC 0.8200
+     ep  24/27 | val AUC 0.8196
+     ep  25/27 | val AUC 0.8209
+     ep  26/27 | val AUC 0.8199
+     ep  27/27 | val AUC 0.8198
+   ✅ seed 44: val AUC 0.8256 | TEST AUC 0.7767 | acc 0.5999 sens 0.8093 spec 0.5757
+
+🚀 Final default seed 45: {'num_hidden_layers': 0, 'hidden_dim': 512, 'activation': 'ReLU', 'use_layernorm': True, 'dropout': 0.0, 'lr': 0.03, 'optimizer': 'SGD_Momentum', 'batch_size': 16, 'warmup_frac': 0.05, 'min_lr_ratio': 0.0} | 27 epoch
+     ep   1/27 | val AUC 0.7962  *
+     ep   2/27 | val AUC 0.8236  *
+     ep   3/27 | val AUC 0.8227
+     ep   4/27 | val AUC 0.8257  *
+     ep   5/27 | val AUC 0.8260  *
+     ep   6/27 | val AUC 0.8256
+     ep   7/27 | val AUC 0.8244
+     ep   8/27 | val AUC 0.8254
+     ep   9/27 | val AUC 0.8201
+     ep  10/27 | val AUC 0.8227
+     ep  11/27 | val AUC 0.8225
+     ep  12/27 | val AUC 0.8239
+     ep  13/27 | val AUC 0.8259
+     ep  14/27 | val AUC 0.8229
+     ep  15/27 | val AUC 0.8225
+     ep  16/27 | val AUC 0.8212
+     ep  17/27 | val AUC 0.8233
+     ep  18/27 | val AUC 0.8210
+     ep  19/27 | val AUC 0.8220
+     ep  20/27 | val AUC 0.8223
+     ep  21/27 | val AUC 0.8196
+     ep  22/27 | val AUC 0.8204
+     ep  23/27 | val AUC 0.8197
+     ep  24/27 | val AUC 0.8211
+     ep  25/27 | val AUC 0.8201
+     ep  26/27 | val AUC 0.8204
+     ep  27/27 | val AUC 0.8201
+   ✅ seed 45: val AUC 0.8260 | TEST AUC 0.7753 | acc 0.5840 sens 0.8189 spec 0.5605
+
+🚀 Final default seed 46: {'num_hidden_layers': 0, 'hidden_dim': 512, 'activation': 'ReLU', 'use_layernorm': True, 'dropout': 0.0, 'lr': 0.03, 'optimizer': 'SGD_Momentum', 'batch_size': 16, 'warmup_frac': 0.05, 'min_lr_ratio': 0.0} | 27 epoch
+     ep   1/27 | val AUC 0.8018  *
+     ep   2/27 | val AUC 0.8240  *
+     ep   3/27 | val AUC 0.8244  *
+     ep   4/27 | val AUC 0.8268  *
+     ep   5/27 | val AUC 0.8236
+     ep   6/27 | val AUC 0.8244
+     ep   7/27 | val AUC 0.8256
+     ep   8/27 | val AUC 0.8245
+     ep   9/27 | val AUC 0.8243
+     ep  10/27 | val AUC 0.8234
+     ep  11/27 | val AUC 0.8237
+     ep  12/27 | val AUC 0.8231
+     ep  13/27 | val AUC 0.8224
+     ep  14/27 | val AUC 0.8235
+     ep  15/27 | val AUC 0.8223
+     ep  16/27 | val AUC 0.8229
+     ep  17/27 | val AUC 0.8225
+     ep  18/27 | val AUC 0.8226
+     ep  19/27 | val AUC 0.8220
+     ep  20/27 | val AUC 0.8218
+     ep  21/27 | val AUC 0.8218
+     ep  22/27 | val AUC 0.8209
+     ep  23/27 | val AUC 0.8202
+     ep  24/27 | val AUC 0.8211
+     ep  25/27 | val AUC 0.8200
+     ep  26/27 | val AUC 0.8209
+     ep  27/27 | val AUC 0.8207
+   ✅ seed 46: val AUC 0.8268 | TEST AUC 0.7756 | acc 0.6009 sens 0.8063 spec 0.5748
+
+🚀 Final bohb seed 42: {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792} | 27 epoch
+     ep   1/27 | val AUC 0.7861  *
+     ep   2/27 | val AUC 0.8163  *
+     ep   3/27 | val AUC 0.8251  *
+     ep   4/27 | val AUC 0.8275  *
+     ep   5/27 | val AUC 0.8281  *
+     ep   6/27 | val AUC 0.8291  *
+     ep   7/27 | val AUC 0.8301  *
+     ep   8/27 | val AUC 0.8306  *
+     ep   9/27 | val AUC 0.8311  *
+     ep  10/27 | val AUC 0.8319  *
+     ep  11/27 | val AUC 0.8318
+     ep  12/27 | val AUC 0.8305
+     ep  13/27 | val AUC 0.8294
+     ep  14/27 | val AUC 0.8307
+     ep  15/27 | val AUC 0.8293
+     ep  16/27 | val AUC 0.8280
+     ep  17/27 | val AUC 0.8273
+     ep  18/27 | val AUC 0.8287
+     ep  19/27 | val AUC 0.8296
+     ep  20/27 | val AUC 0.8293
+     ep  21/27 | val AUC 0.8289
+     ep  22/27 | val AUC 0.8285
+     ep  23/27 | val AUC 0.8283
+     ep  24/27 | val AUC 0.8285
+     ep  25/27 | val AUC 0.8287
+     ep  26/27 | val AUC 0.8284
+     ep  27/27 | val AUC 0.8286
+   ✅ val AUC 0.8319 (epoch 10) | TEST macro AUC 0.7824 | acc 0.6203 sens 0.7967 spec 0.5993
+
+🚀 Final bohb seed 43: {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792} | 27 epoch
+     ep   1/27 | val AUC 0.7958  *
+     ep   2/27 | val AUC 0.8210  *
+     ep   3/27 | val AUC 0.8256  *
+     ep   4/27 | val AUC 0.8288  *
+     ep   5/27 | val AUC 0.8303  *
+     ep   6/27 | val AUC 0.8285
+     ep   7/27 | val AUC 0.8297
+     ep   8/27 | val AUC 0.8292
+     ep   9/27 | val AUC 0.8287
+     ep  10/27 | val AUC 0.8287
+     ep  11/27 | val AUC 0.8297
+     ep  12/27 | val AUC 0.8305  *
+     ep  13/27 | val AUC 0.8297
+     ep  14/27 | val AUC 0.8288
+     ep  15/27 | val AUC 0.8278
+     ep  16/27 | val AUC 0.8289
+     ep  17/27 | val AUC 0.8296
+     ep  18/27 | val AUC 0.8293
+     ep  19/27 | val AUC 0.8282
+     ep  20/27 | val AUC 0.8291
+     ep  21/27 | val AUC 0.8280
+     ep  22/27 | val AUC 0.8278
+     ep  23/27 | val AUC 0.8278
+     ep  24/27 | val AUC 0.8279
+     ep  25/27 | val AUC 0.8277
+     ep  26/27 | val AUC 0.8277
+     ep  27/27 | val AUC 0.8279
+   ✅ seed 43: val AUC 0.8305 | TEST AUC 0.7817 | acc 0.6112 sens 0.8000 spec 0.5900
+
+🚀 Final bohb seed 44: {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792} | 27 epoch
+     ep   1/27 | val AUC 0.7884  *
+     ep   2/27 | val AUC 0.8199  *
+     ep   3/27 | val AUC 0.8262  *
+     ep   4/27 | val AUC 0.8275  *
+     ep   5/27 | val AUC 0.8302  *
+     ep   6/27 | val AUC 0.8278
+     ep   7/27 | val AUC 0.8281
+     ep   8/27 | val AUC 0.8280
+     ep   9/27 | val AUC 0.8276
+     ep  10/27 | val AUC 0.8278
+     ep  11/27 | val AUC 0.8297
+     ep  12/27 | val AUC 0.8294
+     ep  13/27 | val AUC 0.8287
+     ep  14/27 | val AUC 0.8288
+     ep  15/27 | val AUC 0.8284
+     ep  16/27 | val AUC 0.8277
+     ep  17/27 | val AUC 0.8273
+     ep  18/27 | val AUC 0.8280
+     ep  19/27 | val AUC 0.8268
+     ep  20/27 | val AUC 0.8265
+     ep  21/27 | val AUC 0.8265
+     ep  22/27 | val AUC 0.8260
+     ep  23/27 | val AUC 0.8262
+     ep  24/27 | val AUC 0.8260
+     ep  25/27 | val AUC 0.8259
+     ep  26/27 | val AUC 0.8252
+     ep  27/27 | val AUC 0.8254
+   ✅ seed 44: val AUC 0.8302 | TEST AUC 0.7810 | acc 0.5955 sens 0.8154 spec 0.5713
+
+🚀 Final bohb seed 45: {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792} | 27 epoch
+     ep   1/27 | val AUC 0.7908  *
+     ep   2/27 | val AUC 0.8203  *
+     ep   3/27 | val AUC 0.8256  *
+     ep   4/27 | val AUC 0.8283  *
+     ep   5/27 | val AUC 0.8297  *
+     ep   6/27 | val AUC 0.8299  *
+     ep   7/27 | val AUC 0.8287
+     ep   8/27 | val AUC 0.8320  *
+     ep   9/27 | val AUC 0.8302
+     ep  10/27 | val AUC 0.8299
+     ep  11/27 | val AUC 0.8302
+     ep  12/27 | val AUC 0.8303
+     ep  13/27 | val AUC 0.8300
+     ep  14/27 | val AUC 0.8294
+     ep  15/27 | val AUC 0.8295
+     ep  16/27 | val AUC 0.8282
+     ep  17/27 | val AUC 0.8293
+     ep  18/27 | val AUC 0.8291
+     ep  19/27 | val AUC 0.8292
+     ep  20/27 | val AUC 0.8290
+     ep  21/27 | val AUC 0.8280
+     ep  22/27 | val AUC 0.8281
+     ep  23/27 | val AUC 0.8282
+     ep  24/27 | val AUC 0.8286
+     ep  25/27 | val AUC 0.8280
+     ep  26/27 | val AUC 0.8282
+     ep  27/27 | val AUC 0.8278
+   ✅ seed 45: val AUC 0.8320 | TEST AUC 0.7814 | acc 0.6160 sens 0.7983 spec 0.5947
+
+🚀 Final bohb seed 46: {'num_hidden_layers': 2, 'hidden_dim': 2831, 'activation': 'LeakyReLU', 'use_layernorm': True, 'dropout': 0.2905813105904131, 'lr': 2.142859417975908e-05, 'optimizer': 'RMSprop', 'batch_size': 64, 'warmup_frac': 0.0822510233170738, 'min_lr_ratio': 0.0876661485925792} | 27 epoch
+     ep   1/27 | val AUC 0.7923  *
+     ep   2/27 | val AUC 0.8160  *
+     ep   3/27 | val AUC 0.8229  *
+     ep   4/27 | val AUC 0.8287  *
+     ep   5/27 | val AUC 0.8287  *
+     ep   6/27 | val AUC 0.8306  *
+     ep   7/27 | val AUC 0.8317  *
+     ep   8/27 | val AUC 0.8304
+     ep   9/27 | val AUC 0.8300
+     ep  10/27 | val AUC 0.8296
+     ep  11/27 | val AUC 0.8293
+     ep  12/27 | val AUC 0.8290
+     ep  13/27 | val AUC 0.8291
+     ep  14/27 | val AUC 0.8293
+     ep  15/27 | val AUC 0.8273
+     ep  16/27 | val AUC 0.8296
+     ep  17/27 | val AUC 0.8292
+     ep  18/27 | val AUC 0.8290
+     ep  19/27 | val AUC 0.8284
+     ep  20/27 | val AUC 0.8292
+     ep  21/27 | val AUC 0.8288
+     ep  22/27 | val AUC 0.8280
+     ep  23/27 | val AUC 0.8278
+     ep  24/27 | val AUC 0.8278
+     ep  25/27 | val AUC 0.8282
+     ep  26/27 | val AUC 0.8278
+     ep  27/27 | val AUC 0.8276
+   ✅ seed 46: val AUC 0.8317 | TEST AUC 0.7831 | acc 0.6232 sens 0.8013 spec 0.6008
+
+🔁 Refit bohb: train+val, 10 epoch, threshold dari OOF 5-fold per pasien
+   fold 1/5 selesai
+   fold 2/5 selesai
+   fold 3/5 selesai
+   fold 4/5 selesai
+   fold 5/5 selesai
+   ✅ refit: OOF AUC 0.8716 | TEST AUC 0.7821 | acc 0.6747 sens 0.7549 spec 0.6608 | 3.0 mnt
+
+  Rata-rata ± std 5 seed:
+        val_macro_auc         test_macro_auc         test_accuracy         test_sensitivity         test_specificity         test_macro_f1        
+                 mean     std           mean     std          mean     std             mean     std             mean     std          mean     std
+nama                                                                                                                                              
+bohb           0.8313  0.0008         0.7819  0.0008        0.6132  0.0109           0.8023  0.0075           0.5912  0.0119        0.2135  0.0030
+default        0.8262  0.0004         0.7762  0.0009        0.6007  0.0108           0.8091  0.0073           0.5770  0.0114        0.2071  0.0025
+
+======================================================================
+  DEFAULT vs BOHB — BOHB_MLP_meta18_ft15
+======================================================================
+      nama  seed  num_hidden_layers  hidden_dim activation  use_layernorm  dropout       lr    optimizer  batch_size  warmup_frac  min_lr_ratio   params  best_epoch  val_macro_auc  test_macro_auc  test_accuracy  test_sensitivity  test_specificity  test_macro_f1  waktu_menit
+   default    42                  0         512       ReLU           True 0.000000 0.030000 SGD_Momentum          16     0.050000      0.000000  1938958          11         0.8261          0.7760         0.6136            0.7990            0.5913         0.2098         5.35
+      bohb    42                  2        2831  LeakyReLU           True 0.290581 0.000021      RMSprop          64     0.082251      0.087666 14337051          10         0.8319          0.7824         0.6203            0.7967            0.5993         0.2170         2.88
+bohb_refit    42                  2        2831  LeakyReLU           True 0.290581 0.000021      RMSprop          64     0.082251      0.087666 14337051          10            NaN          0.7821         0.6747            0.7549            0.6608         0.2308         3.01
+
+✅ Tersimpan di /workspace/checkpoints/bohb_mlp_meta18_ft15

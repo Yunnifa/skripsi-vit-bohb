@@ -1,0 +1,11 @@
+pencarian,hyperparameter,ruang_pencarian,yang_dicoba,terbaik,evaluasi
+E3,num_hidden_layers,4 pilihan,4/4 pilihan,2,337
+E3,hidden_dim,50 – 3075,86 – 3069,2831,337
+E3,activation,15 pilihan,15/15 pilihan,LeakyReLU,337
+E3,use_layernorm,2 pilihan,2/2 pilihan,True,337
+E3,dropout,0.0 – 0.5,0.002008 – 0.4994,0.2905813105904131,337
+E3,lr,1e-05 – 0.1,1.04e-05 – 0.0879,2.142859417975908e-05,337
+E3,optimizer,10 pilihan,10/10 pilihan,RMSprop,337
+E3,batch_size,4 pilihan,4/4 pilihan,64,337
+E3,warmup_frac,0.0 – 0.2,0.001051 – 0.1999,0.0822510233170738,337
+E3,min_lr_ratio,0.0 – 0.1,0.001839 – 0.09987,0.0876661485925792,337

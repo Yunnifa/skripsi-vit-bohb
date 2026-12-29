@@ -1,0 +1,10 @@
+tahap,jumlah,rata_rata_menit,total_menit,total_jam
+E1 fase 1: fine-tune ViT,15 epoch,4.93,73.9,1.23
+E1 fase 2: ViT dibekukan,30 epoch,1.7,50.8,0.85
+E1 ekstraksi fitur CLS,train+val+test,,1.8,0.03
+E3 BOHB budget 3 epoch,153 evaluasi,0.59,90.5,1.51
+E3 BOHB budget 9 epoch,102 evaluasi,1.78,181.5,3.02
+E3 BOHB budget 27 epoch,82 evaluasi,5.26,431.3,7.19
+E3 BOHB total pencarian,337 evaluasi (211 dari KDE),,703.3,11.72
+E3 latih ulang final head bohb,5 seed,2.69,13.4,0.22
+E2 latih ulang final head default,5 seed,5.59,27.9,0.46

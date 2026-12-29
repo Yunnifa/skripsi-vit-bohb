@@ -43,6 +43,19 @@ bash jalankan_ulang.sh            # ViT x2 -> BOHB x2 (paralel) -> 5 seed + refi
 BOHB juga mencari jadwal LR head (`--tune_schedule`): `warmup_frac` 0–0,2 dan `min_lr_ratio` 0–0,1.
 Threshold selalu dipilih dari validasi (refit: out-of-fold), model terbaik = val macro AUC tertinggi di E1–E4.
 
+## Kesesuaian dengan skripsi
+
+| Bagian skripsi | Implementasi |
+|---|---|
+| Ruang pencarian 10 hyperparameter (Tabel 4.7) | `bohb_head_mlp_v2.py --tune_schedule`: 5 hyperparameter MLP head, 3 pelatihan (optimizer, learning rate, batch size), dan 2 jadwal learning rate (`warmup_frac`, `min_lr_ratio`) |
+| BOHB 50 iterasi, budget 3/9/27 epoch, eta 3 (Tabel 4.8) | `bohb_head_mlp_v2.py` |
+| Uji DeLong dengan koreksi Holm (4.2.4) | `analisis_hasil.py` |
+| Bootstrap berpasangan per pasien 2.000 kali, CI 95% (4.2.4) | `analisis_hasil.py` |
+| Pelatihan ulang 5 seed, 42 sampai 46 (Tabel 4.16) | `bohb_head_mlp_v2.py --final_seeds` |
+| Hasil lengkap | folder `hasil/`, daftar isinya di `hasil/README.md` |
+
+Tanpa `--tune_schedule`, porsi warmup tetap 0,05 dan rasio learning rate akhir tetap 0, sehingga hanya 8 hyperparameter yang dicari. Pengujian utama skripsi dijalankan melalui `jalankan_ulang.sh`, sedangkan `run_bohb.sh` dan `run_bohb_pilih.sh` adalah versi awal dengan 8 hyperparameter.
+
 ## Hasil
 
 Lihat folder `hasil/`.

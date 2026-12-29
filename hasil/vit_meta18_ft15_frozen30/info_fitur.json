@@ -1,0 +1,42 @@
+{
+  "source_checkpoint": "/workspace/checkpoints/vit_meta18_ft15_frozen30/best_phase1_ViT_meta18_ft15_frozen30.pth",
+  "phase1_best_epoch": 8,
+  "phase1_best_val_auc": 0.827011,
+  "meta_mode_training": "meta18",
+  "M_columns": [
+    "age_norm",
+    "gender_norm",
+    "pos_norm",
+    "hist_0",
+    "hist_1",
+    "hist_2",
+    "hist_3",
+    "hist_4",
+    "hist_5",
+    "hist_6",
+    "hist_7",
+    "hist_8",
+    "hist_9",
+    "hist_10",
+    "hist_11",
+    "hist_12",
+    "hist_13",
+    "hist_14"
+  ],
+  "class_names": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pneumonia",
+    "Pneumothorax",
+    "Consolidation",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Pleural_Thickening",
+    "Hernia"
+  ]
+}

@@ -286,7 +286,7 @@ def train_config(cfg, epochs, seed, keep_best=False, log=False):
     return out
 
 # ------------------------------------------------------------------------------
-# 5. Search space (8 HP, tanpa kondisi — HP head diabaikan model saat HL=0)
+# 5. Search space (8 HP, atau 10 HP dengan --tune_schedule; tanpa kondisi — HP head diabaikan model saat HL=0)
 # ------------------------------------------------------------------------------
 cs = CS.ConfigurationSpace(seed=args.seed)
 # default_value wajib diisi untuk ConfigSpace 0.4.21 (integer HP crash kalau None)
