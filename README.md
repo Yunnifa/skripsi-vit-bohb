@@ -177,3 +177,11 @@ Tanpa `--tune_schedule`, porsi warmup tetap 0,05 dan rasio learning rate akhir t
 ## Hasil
 
 Lihat folder `hasil/`.
+
+## Lisensi
+
+Kode di repositori ini memakai [lisensi MIT](LICENSE). Dataset NIH ChestX-ray14 dan bobot awal ViT tidak termasuk, dan mengikuti ketentuan penyedianya masing-masing.
+
+## Penggunaan AI
+
+Kode di repositori ini ditulis dengan bantuan Claude (Anthropic), sebagian dikembangkan dari kode dosen pembimbing. Perancangan penelitian, pelaksanaan eksperimen, dan tanggung jawab atas hasilnya ada pada penulis.
